@@ -1,0 +1,11 @@
+name = "medeiros-camargo-site"
+compatibility_date = "2025-08-07"
+
+# Configuração específica para Cloudflare Pages
+# SEM build command - usar arquivos pré-compilados
+pages_build_output_dir = "dist"
+
+# Variáveis de ambiente
+[vars]
+NODE_ENV = "production"
+VITE_API_BASE_URL = "https://mc-api.medeiroscamargo.workers.dev"

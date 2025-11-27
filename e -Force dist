@@ -1,0 +1,5 @@
+[33m11694f8e[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m fix: correções para erro 522 - URLs da API corrigidas, CORS liberado, domínio personalizado configurado
+[33m08e5d552[m feat: limpeza completa e otimização para Cloudflare - removidos arquivos desnecessários, otimizadas configurações de segurança
+[33m08a6369b[m fix: corrige sintaxe JSON no package.json para resolver erro de deploy
+[33mc84d4c81[m Limpeza final: removidos arquivos desnecessários, projeto otimizado para Cloudflare
+[33m7ac7c8a3[m Limpeza completa: removidas todas as referências à Hostinger e MySQL, migração 100% para Cloudflare

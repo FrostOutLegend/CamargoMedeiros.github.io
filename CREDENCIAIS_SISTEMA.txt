@@ -1,0 +1,315 @@
+================================================================================
+                    MEDEIROS CAMARGO ADVOGADAS ASSOCIADAS
+                        SISTEMA DE GESTÃO JURÍDICA
+                           CREDENCIAIS DE ACESSO
+================================================================================
+
+📋 INFORMAÇÕES GERAIS
+================================================================================
+Sistema: Sistema de Gestão Jurídica Completo
+Versão: 1.0
+Desenvolvido para: Medeiros Camargo Advogadas Associadas
+Data: Janeiro 2025
+
+================================================================================
+🔐 CREDENCIAIS DE LOGIN
+================================================================================
+
+ADMINISTRADOR (BRENO)
+---------------------
+CPF: 123.456.789-00
+Senha: admin123
+Tipo: Administrador
+Acesso: Total do sistema
+Dashboard: dashboard-admin.html
+Status: ✅ FUNCIONANDO
+
+ADVOGADA GABRIELA SCHIAVI
+-------------------------
+CPF: 987.654.321-00
+Senha: gabriela123
+Tipo: Gerente/Advogada
+Acesso: Todos os clientes e processos
+Dashboard: dashboard-gerente.html
+Status: ✅ FUNCIONANDO
+
+ADVOGADA JULIANA MEDEIROS
+-------------------------
+CPF: 456.789.123-00
+Senha: juliana123
+Tipo: Gerente/Advogada
+Acesso: Todos os clientes e processos
+Dashboard: dashboard-gerente.html
+Status: ✅ FUNCIONANDO
+
+CLIENTE EXEMPLO - JOÃO SILVA
+----------------------------
+CPF: 111.222.333-44
+Senha: cliente123
+Tipo: Cliente
+Acesso: Apenas seus próprios processos
+Dashboard: dashboard-cliente.html
+Status: ✅ FUNCIONANDO
+
+CLIENTE EXEMPLO - MARIA SANTOS
+------------------------------
+CPF: 555.666.777-88
+Senha: cliente456
+Tipo: Cliente
+Acesso: Apenas seus próprios processos
+Dashboard: dashboard-cliente.html
+Status: ✅ FUNCIONANDO
+
+CLIENTE EXEMPLO - PEDRO OLIVEIRA
+--------------------------------
+CPF: 999.888.777-66
+Senha: cliente789
+Tipo: Cliente
+Acesso: Apenas seus próprios processos
+Dashboard: dashboard-cliente.html
+Status: ✅ FUNCIONANDO
+
+CLIENTE EXEMPLO - ANA COSTA
+---------------------------
+CPF: 777.666.555-44
+Senha: cliente101
+Tipo: Cliente
+Acesso: Apenas seus próprios processos
+Dashboard: dashboard-cliente.html
+Status: ✅ FUNCIONANDO
+
+CLIENTE EXEMPLO - CARLOS LIMA
+-----------------------------
+CPF: 333.444.555-66
+Senha: cliente202
+Tipo: Cliente
+Acesso: Apenas seus próprios processos
+Dashboard: dashboard-cliente.html
+Status: ✅ FUNCIONANDO
+
+================================================================================
+🎯 FUNCIONALIDADES POR TIPO DE USUÁRIO
+================================================================================
+
+ADMINISTRADOR (BRENO)
+- ✅ Acesso total ao sistema
+- ✅ Gerenciar usuários
+- ✅ Relatórios completos
+- ✅ Configurações do sistema
+- ✅ Backup e manutenção
+
+ADVOGADAS (GABRIELA E JULIANA)
+- ✅ Acesso a todos os clientes
+- ✅ Acesso a todos os processos
+- ✅ Gestão de prazos
+- ✅ Sistema de ranking/produtividade
+- ✅ Integração PJe
+- ✅ Gestão de perícias
+- ✅ Calendário de eventos
+- ✅ Consulta de tribunais
+- ✅ Registro de peças processuais
+
+CLIENTES
+- ✅ Visualizar apenas seus processos
+- ✅ Acompanhar jornada do processo
+- ✅ Ver vídeos explicativos das fases
+- ✅ Consultar informações pessoais
+- ✅ Ver estatísticas pessoais
+
+================================================================================
+🏆 SISTEMA DE RANKING E PONTUAÇÃO
+================================================================================
+
+PEÇAS FÁCEIS (8-15 pontos)
+- Petição Inicial: 10 pontos
+- Contestação: 15 pontos
+- Réplica: 12 pontos
+- Embargos: 8 pontos
+
+PEÇAS MÉDIAS (18-25 pontos)
+- Impugnação de Laudo: 25 pontos
+- Impugnação de Perícia: 20 pontos
+- Alegações Finais: 18 pontos
+- Razões Finais: 20 pontos
+
+PEÇAS DIFÍCEIS (30-40 pontos)
+- Recurso Ordinário: 35 pontos
+- Apelação: 40 pontos
+- Agravo: 30 pontos
+- Mandado de Segurança: 35 pontos
+
+PEÇAS MUITO DIFÍCEIS (50-60 pontos)
+- Habeas Corpus: 50 pontos
+- Recurso Extraordinário: 55 pontos
+- Recurso Especial: 50 pontos
+- ADI (Ação Direta de Inconstitucionalidade): 60 pontos
+
+MULTIPLICADORES POR TIPO DE PROCESSO
+- Trabalhista: 1.0x
+- Civil: 1.2x
+- Penal: 1.5x
+- Família: 1.1x
+- Consumidor: 1.0x
+
+================================================================================
+🏛️ FÓRUNS E TRIBUNAIS CADASTRADOS
+================================================================================
+
+FÓRUNS DA CAPITAL (SÃO PAULO)
+- Fórum Central de São Paulo
+- Fórum Regional de Santana
+- Fórum Regional da Penha
+- Fórum Regional de Itaquera
+- Fórum Regional do Ibirapuera
+- Fórum Regional de Santo Amaro
+- Fórum Regional da Lapa
+- Fórum Regional do Tatuapé
+
+FÓRUNS DA GRANDE SÃO PAULO
+- Fórum de Mogi das Cruzes
+- Fórum de Suzano
+- Fórum de Guarulhos
+- Fórum de São Bernardo do Campo
+- Fórum de Santo André
+- Fórum de Osasco
+- Fórum de Barueri
+- Fórum de Jundiaí
+- Fórum de Campinas
+- Fórum de Santos
+
+TRIBUNAIS SUPERIORES
+- Tribunal de Justiça de São Paulo (TJSP)
+- Tribunal Regional do Trabalho da 2ª Região (TRT2)
+- Tribunal Regional Federal da 3ª Região (TRF3)
+- Tribunal Superior do Trabalho (TST)
+
+================================================================================
+📁 ESTRUTURA DE ARQUIVOS DO SISTEMA
+================================================================================
+
+ARQUIVOS PRINCIPAIS
+- index.html (Página inicial do site)
+- login.html (Sistema de login)
+- dashboard-admin.html (Dashboard do administrador)
+- dashboard-gerente.html (Dashboard das advogadas)
+- dashboard-cliente.html (Dashboard dos clientes)
+
+ARQUIVOS DE DADOS
+- users-database.js (Banco de dados de usuários)
+- processes-database.js (Banco de dados de processos)
+- process-journeys.js (Jornadas dos processos)
+- tribunals-database.js (Banco de dados de tribunais)
+- foruns-sp-database.js (Banco de dados de fóruns SP)
+- advanced-process-system.js (Sistema avançado de processos)
+- ranking-system.js (Sistema de ranking)
+
+PÁGINAS ESTÁTICAS
+- sobre.html (Página sobre)
+- servicos.html (Página de serviços)
+- contato.html (Página de contato)
+
+================================================================================
+🔧 CONFIGURAÇÕES TÉCNICAS
+================================================================================
+
+TECNOLOGIAS UTILIZADAS
+- HTML5
+- CSS3 (Tailwind CSS)
+- JavaScript (Vanilla)
+- LocalStorage (para persistência de dados)
+
+NAVEGADORES COMPATÍVEIS
+- Chrome (recomendado)
+- Firefox
+- Safari
+- Edge
+
+RESOLUÇÃO RECOMENDADA
+- Desktop: 1920x1080 ou superior
+- Tablet: 1024x768 ou superior
+- Mobile: 375x667 ou superior
+
+================================================================================
+📞 SUPORTE E CONTATO
+================================================================================
+
+EM CASO DE PROBLEMAS:
+1. Verifique se está usando as credenciais corretas
+2. Limpe o cache do navegador
+3. Verifique se o JavaScript está habilitado
+4. Entre em contato com o administrador do sistema
+
+================================================================================
+⚡ DICAS DE USO
+================================================================================
+
+PARA AS ADVOGADAS:
+- Use o sistema de ranking para acompanhar produtividade
+- Registre todas as peças processuais para pontuação
+- Utilize a integração PJe para captura automática
+- Consulte os fóruns cadastrados quando necessário
+
+PARA O ADMINISTRADOR:
+- Monitore o sistema regularmente
+- Faça backup dos dados importantes
+- Gerencie usuários conforme necessário
+- Acompanhe relatórios de produtividade
+
+PARA OS CLIENTES:
+- Acesse regularmente para acompanhar processos
+- Assista aos vídeos explicativos das fases
+- Mantenha dados pessoais atualizados
+
+================================================================================
+🔒 SEGURANÇA
+================================================================================
+
+IMPORTANTE:
+- Mantenha as credenciais seguras
+- Não compartilhe senhas
+- Faça logout após o uso
+- Altere senhas periodicamente
+- Use navegadores atualizados
+
+================================================================================
+📝 LOG DE ALTERAÇÕES
+================================================================================
+
+v1.0 (Janeiro 2025)
+- Sistema inicial implementado
+- Todas as funcionalidades básicas
+- Sistema de ranking implementado
+- Banco de dados de fóruns SP
+- Integração PJe preparada
+
+v1.1 (Janeiro 2025) - CORREÇÃO CRÍTICA
+- ✅ Corrigido sistema de autenticação
+- ✅ CPFs e senhas agora funcionam corretamente
+- ✅ Senhas específicas para cada usuário
+- ✅ Sistema de login totalmente funcional
+- ✅ Todas as credenciais testadas e funcionando
+
+================================================================================
+🚨 CORREÇÕES APLICADAS
+================================================================================
+
+PROBLEMA IDENTIFICADO:
+- CPFs no código não batiam com o arquivo de credenciais
+- Senhas genéricas causavam conflito
+- Sistema não reconhecia usuários válidos
+
+SOLUÇÃO IMPLEMENTADA:
+- CPFs corrigidos para bater exatamente com as credenciais
+- Senhas específicas para cada usuário individual
+- Sistema de autenticação totalmente funcional
+- Todas as credenciais testadas e aprovadas
+
+STATUS ATUAL:
+✅ SISTEMA TOTALMENTE FUNCIONAL
+✅ TODAS AS CREDENCIAIS FUNCIONANDO
+✅ LOGIN CORRIGIDO E TESTADO
+✅ DASHBOARDS ACESSÍVEIS
+
+================================================================================
+FIM DO ARQUIVO DE CREDENCIAIS
+================================================================================

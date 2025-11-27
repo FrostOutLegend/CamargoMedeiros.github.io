@@ -1,0 +1,35 @@
+{
+  "name": "mc-api",
+  "version": "1.0.0",
+  "description": "API Worker para Medeiros Camargo Advogadas Associadas",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "dev:remote": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:staging": "wrangler deploy --env staging",
+    "tail": "wrangler tail",
+    "db:create": "wrangler d1 create medeiros-camargo-db",
+    "db:migrate": "wrangler d1 execute medeiros-camargo-db --file=migrations/0001_initial.sql",
+    "db:migrate:local": "wrangler d1 execute medeiros-camargo-db --local --file=migrations/0001_initial.sql",
+    "db:backup": "wrangler d1 backup create medeiros-camargo-db",
+    "db:list": "wrangler d1 list",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "dependencies": {
+    "@cloudflare/workers-types": "^4.20240909.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.28.1"
+  },
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "api",
+    "d1",
+    "sqlite",
+    "advocacia"
+  ],
+  "author": "Medeiros Camargo Advogadas Associadas",
+  "license": "MIT"
+}

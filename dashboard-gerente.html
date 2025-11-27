@@ -1,0 +1,3248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Gerente - Medeiros Camargo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./brand.css">
+    <link rel="icon" type="image/svg+xml" href="./assets/logo-mc.svg">
+    
+    <!-- Incluir bancos de dados -->
+    <script src="users-database.js"></script>
+    <script src="processes-database.js"></script>
+    <script src="process-journeys.js"></script>
+    
+    <style>
+        :root {
+            --primary: #D4AF37;
+            --primary-dark: #B8941F;
+            --primary-light: #F4E4BC;
+            --secondary: #FFD700;
+            --accent: #FFA500;
+            --success: #D4AF37;
+            --warning: #FFD700;
+            --danger: #DC143C;
+            --dark: #000000;
+            --darker: #1a1a1a;
+            --light: #FFFFFF;
+            --gray-50: #fafafa;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-400: #a3a3a3;
+            --gray-500: #737373;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --gray-900: #171717;
+        }
+        
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        html::-webkit-scrollbar-track,
+        body::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+        
+        html::-webkit-scrollbar-thumb,
+        body::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+        }
+        
+        html::-webkit-scrollbar-thumb:hover,
+        body::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+        
+        /* Custom Scrollbar para áreas internas */
+        #clientsList::-webkit-scrollbar,
+        .process-list::-webkit-scrollbar,
+        #deadlinesList::-webkit-scrollbar,
+        div[style*="overflow-y: auto"]::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        #clientsList::-webkit-scrollbar-track,
+        .process-list::-webkit-scrollbar-track,
+        #deadlinesList::-webkit-scrollbar-track,
+        div[style*="overflow-y: auto"]::-webkit-scrollbar-track {
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 10px;
+        }
+        
+        #clientsList::-webkit-scrollbar-thumb,
+        .process-list::-webkit-scrollbar-thumb,
+        #deadlinesList::-webkit-scrollbar-thumb,
+        div[style*="overflow-y: auto"]::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+        }
+        
+        #clientsList::-webkit-scrollbar-thumb:hover,
+        .process-list::-webkit-scrollbar-thumb:hover,
+        #deadlinesList::-webkit-scrollbar-thumb:hover,
+        div[style*="overflow-y: auto"]::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #2d2d2d 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            overflow-y: hidden;
+        }
+        
+        html {
+            overflow-x: hidden;
+            overflow-y: hidden;
+            height: 100%;
+        }
+        
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+        }
+        
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.6);
+        }
+        
+        /* Floating Menu */
+        .floating-menu {
+            position: fixed;
+            bottom: 120px;
+            right: 32px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 16px;
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transform: translateY(20px) scale(0.9);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 999;
+        }
+        
+        .floating-menu.active {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 16px;
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .menu-item:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            transform: translateX(-4px);
+        }
+        
+        .menu-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        /* Top Navigation */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            z-index: 100;
+            padding: 8px 16px;
+        }
+        
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 14px;
+        }
+        
+        .logo-text {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--light);
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 12px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .user-profile:hover {
+            background: rgba(212, 175, 55, 0.2);
+        }
+        
+        .user-avatar {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 12px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-top: 60px;
+            padding: 8px;
+            padding-bottom: 8px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            height: calc(100vh - 60px);
+            overflow-y: hidden;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(26, 26, 26, 0.8));
+            backdrop-filter: blur(20px);
+            border-radius: 12px;
+            padding: 8px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.1);
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .hero-text h1 {
+            font-size: 16px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
+        
+        .hero-text p {
+            font-size: 10px;
+            color: var(--gray-300);
+            margin: 0;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 0;
+        }
+        
+        .stat-label {
+            font-size: 8px;
+            color: var(--light);
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        /* Layout Grid */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 8px;
+            flex: 1;
+            min-height: 0;
+            align-items: start;
+        }
+        
+        .process-section {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.1);
+            overflow: visible;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .sidebar-menu {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: 12px;
+            padding: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.1);
+            overflow: visible;
+        }
+        
+        /* Process List */
+        .process-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 8px;
+            padding-right: 16px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            flex: 1;
+            min-height: 0;
+        }
+        
+        /* Custom scrollbar for process list */
+        .process-list::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        .process-list::-webkit-scrollbar-track {
+            background: rgba(212, 175, 55, 0.15);
+            border-radius: 6px;
+            margin: 4px 0;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .process-list::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 6px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .process-list::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: scale(1.05);
+        }
+        
+        .process-item {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 60px;
+            flex-shrink: 0;
+        }
+        
+        .process-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .process-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--light);
+            margin: 0 0 4px 0;
+        }
+        
+        .process-info p {
+            font-size: 12px;
+            color: var(--gray-300);
+            margin: 0;
+        }
+        
+        .process-badge {
+            padding: 4px 8px;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--primary);
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
+        /* Sidebar Menu Items */
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            border-radius: 8px;
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin-bottom: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .sidebar-item:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            transform: translateX(-2px);
+        }
+        
+        .sidebar-item.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            border-left: 3px solid var(--dark);
+        }
+        
+        .sidebar-item.active .sidebar-icon {
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--dark);
+        }
+        
+        .sidebar-icon {
+            width: 24px;
+            height: 24px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--primary);
+        }
+        
+        .sidebar-item:hover .sidebar-icon {
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--dark);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 24px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 70vh;
+            overflow-y: auto;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* Custom scrollbar for modal */
+        .modal-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .modal-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .modal-content::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.5);
+            border-radius: 2px;
+        }
+        
+        /* Hidden sections */
+        .section-content {
+            display: none;
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            overflow-y: hidden;
+            overflow-x: hidden;
+            flex-direction: column;
+        }
+        
+        .section-content.active {
+            display: flex;
+            flex-direction: column;
+            overflow-y: hidden;
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-content">
+            <div class="logo" onclick="refreshPage()">
+                <div class="logo-icon">MC</div>
+                <div class="logo-text">Medeiros Camargo</div>
+            </div>
+            
+            <div class="user-profile" onclick="toggleUserMenu()">
+                <div class="user-avatar" id="userInitials">GS</div>
+                <div>
+                    <div style="font-weight: 600; color: var(--light);" id="userName">Gabriela Schiavi</div>
+                    <div style="font-size: 12px; color: var(--gray-300);">Advogada</div>
+                </div>
+                <div style="margin-left: 12px; font-size: 11px; color: var(--primary); font-weight: 600;">Bem-vinda de volta!</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="section-dashboard" class="section-content active fade-in-up">
+
+            <!-- Main Layout -->
+            <div class="main-layout">
+                <!-- Process Section -->
+                <div class="process-section">
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-shrink: 0;">
+                        <h2 style="font-size: 16px; font-weight: 800; color: var(--light); margin: 0;">Todos os Processos</h2>
+                        <div style="display: flex; gap: 16px;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 18px; font-weight: 800; color: var(--primary); margin: 0;" id="totalProcesses">8</div>
+                                <div style="font-size: 8px; color: var(--light); font-weight: 500; margin: 0;">Processos</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 18px; font-weight: 800; color: var(--primary); margin: 0;" id="processesInProgress">6</div>
+                                <div style="font-size: 8px; color: var(--light); font-weight: 500; margin: 0;">Ativos</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 18px; font-weight: 800; color: var(--primary); margin: 0;" id="completedProcesses">2</div>
+                                <div style="font-size: 8px; color: var(--light); font-weight: 500; margin: 0;">Concluídos</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="process-list" id="processList">
+                        <!-- Processos serão carregados dinamicamente -->
+                    </div>
+                </div>
+
+                <!-- Sidebar Menu -->
+                <div class="sidebar-menu">
+                    <h3 style="font-size: 14px; font-weight: 700; color: var(--light); margin: 0 0 8px 0;">Menu</h3>
+                    
+                    <div class="sidebar-item" onclick="showProcesses()">
+                        <div class="sidebar-icon">⚖️</div>
+                        <span>Processos</span>
+                    </div>
+                    
+                    <div class="sidebar-item" onclick="showClients()">
+                        <div class="sidebar-icon">👥</div>
+                        <span>Clientes</span>
+                    </div>
+                    
+                    <div class="sidebar-item" onclick="showCalendar()">
+                        <div class="sidebar-icon">📅</div>
+                        <span>Calendário</span>
+                    </div>
+                    
+                    <div class="sidebar-item" onclick="showSection('deadlines')">
+                        <div class="sidebar-icon">⏰</div>
+                        <span>Prazos</span>
+                    </div>
+                    
+                    <div class="sidebar-item" onclick="showReports()">
+                        <div class="sidebar-icon">📊</div>
+                        <span>Relatórios</span>
+                    </div>
+                    
+                    <div class="sidebar-item" onclick="logout()">
+                        <div class="sidebar-icon">🚪</div>
+                        <span>Sair</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clients Section -->
+        <section id="section-clients" class="section-content fade-in-up">
+            <div style="margin-bottom: 12px; flex-shrink: 0;">
+                <h2 style="font-size: 24px; font-weight: 800; color: var(--light); margin: 0 0 4px 0;">Clientes</h2>
+                <p style="font-size: 12px; color: var(--gray-300); margin: 0;">Cadastro e consulta de clientes</p>
+            </div>
+
+            <!-- Client Management Panel -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; flex-shrink: 0; height: calc(100vh - 250px);">
+                
+                <!-- Cadastro de Cliente -->
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 12px; padding: 12px; border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 8px 32px rgba(212, 175, 55, 0.1); display: flex; flex-direction: column; overflow: hidden;">
+                    <h3 style="font-size: 16px; font-weight: 700; color: var(--light); margin: 0 0 10px 0; display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                        <span style="font-size: 18px;">👤</span> Cadastrar Novo Cliente
+                    </h3>
+                    
+                    <div style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-right: 4px;">
+                    <form id="clientForm" onsubmit="addClient(event)">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+                            <div>
+                                <label style="display: block; font-size: 10px; color: var(--primary); margin-bottom: 3px; font-weight: 600;">Nome Completo *</label>
+                                <input type="text" id="clientName" required style="width: 100%; padding: 6px 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; color: var(--light); font-size: 12px; outline: none; transition: all 0.3s ease;">
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 10px; color: var(--primary); margin-bottom: 3px; font-weight: 600;">CPF *</label>
+                                <input type="text" id="clientCPF" required placeholder="000.000.000-00" style="width: 100%; padding: 6px 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; color: var(--light); font-size: 12px; outline: none; transition: all 0.3s ease;">
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+                            <div>
+                                <label style="display: block; font-size: 10px; color: var(--primary); margin-bottom: 3px; font-weight: 600;">Email *</label>
+                                <input type="email" id="clientEmail" required style="width: 100%; padding: 6px 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; color: var(--light); font-size: 12px; outline: none; transition: all 0.3s ease;">
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 10px; color: var(--primary); margin-bottom: 3px; font-weight: 600;">Telefone *</label>
+                                <input type="tel" id="clientPhone" required placeholder="(11) 99999-9999" style="width: 100%; padding: 6px 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; color: var(--light); font-size: 12px; outline: none; transition: all 0.3s ease;">
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 10px;">
+                            <label style="display: block; font-size: 10px; color: var(--primary); margin-bottom: 3px; font-weight: 600;">Endereço Completo</label>
+                            <textarea id="clientAddress" rows="2" style="width: 100%; padding: 6px 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; color: var(--light); font-size: 12px; outline: none; transition: all 0.3s ease; resize: vertical;"></textarea>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+                            <div>
+                                <label style="display: block; font-size: 10px; color: var(--primary); margin-bottom: 3px; font-weight: 600;">Data de Nascimento</label>
+                                <input type="date" id="clientBirthDate" style="width: 100%; padding: 6px 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; color: var(--light); font-size: 12px; outline: none; transition: all 0.3s ease;">
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 10px; color: var(--primary); margin-bottom: 3px; font-weight: 600;">Profissão</label>
+                                <input type="text" id="clientProfession" style="width: 100%; padding: 6px 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; color: var(--light); font-size: 12px; outline: none; transition: all 0.3s ease;">
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 10px;">
+                            <label style="display: block; font-size: 10px; color: var(--primary); margin-bottom: 3px; font-weight: 600;">Observações</label>
+                            <textarea id="clientNotes" rows="2" style="width: 100%; padding: 6px 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; color: var(--light); font-size: 12px; outline: none; transition: all 0.3s ease; resize: vertical;"></textarea>
+                        </div>
+                        
+                        <button type="submit" style="width: 100%; padding: 8px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--dark); border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; flex-shrink: 0;">
+                            💾 Cadastrar Cliente
+                        </button>
+                    </form>
+                    </div>
+                </div>
+
+                <!-- Consulta de Clientes -->
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 12px; padding: 12px; border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 8px 32px rgba(212, 175, 55, 0.1); display: flex; flex-direction: column; overflow: hidden;">
+                    <h3 style="font-size: 16px; font-weight: 700; color: var(--light); margin: 0 0 10px 0; display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                        <span style="font-size: 18px;">🔍</span> Consultar Clientes
+                    </h3>
+                    
+                    <!-- Filtros de Consulta -->
+                    <div style="margin-bottom: 10px; flex-shrink: 0;">
+                        <div style="display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-bottom: 8px;">
+                            <input type="text" id="searchClient" placeholder="Buscar por nome, CPF ou email..." style="padding: 6px 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; color: var(--light); font-size: 12px; outline: none; transition: all 0.3s ease;">
+                            <button onclick="searchClients()" style="padding: 6px 12px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--dark); border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">
+                                🔍
+                            </button>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                            <select id="filterClientType" style="padding: 6px 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; color: var(--light); font-size: 12px; outline: none;">
+                                <option value="">Todos os clientes</option>
+                                <option value="ativo">Ativos</option>
+                                <option value="inativo">Inativos</option>
+                                <option value="prospect">Prospects</option>
+                            </select>
+                            <button onclick="clearClientFilters()" style="padding: 6px 8px; background: rgba(107, 114, 128, 0.2); color: var(--light); border: 1px solid rgba(107, 114, 128, 0.3); border-radius: 6px; font-size: 12px; cursor: pointer;">
+                                🗑️ Limpar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Lista de Clientes -->
+                    <div id="clientsList" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 6px; background: rgba(0, 0, 0, 0.3); padding: 4px;">
+                        <!-- Lista será carregada aqui -->
+                    </div>
+                    
+                    <div style="margin-top: 8px; font-size: 10px; color: var(--gray-300); flex-shrink: 0;" id="clientsCount">
+                        Nenhum cliente encontrado
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estatísticas dos Clientes -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; flex-shrink: 0;">
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 12px; padding: 16px; border: 1px solid rgba(212, 175, 55, 0.3); text-align: center;">
+                    <div style="font-size: 32px; font-weight: 800; color: var(--primary); margin-bottom: 4px;" id="totalClients">0</div>
+                    <div style="font-size: 14px; color: var(--light);">Total de Clientes</div>
+                </div>
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 12px; padding: 16px; border: 1px solid rgba(212, 175, 55, 0.3); text-align: center;">
+                    <div style="font-size: 32px; font-weight: 800; color: var(--secondary); margin-bottom: 4px;" id="activeClients">0</div>
+                    <div style="font-size: 14px; color: var(--light);">Clientes Ativos</div>
+                </div>
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 12px; padding: 16px; border: 1px solid rgba(212, 175, 55, 0.3); text-align: center;">
+                    <div style="font-size: 32px; font-weight: 800; color: #10b981; margin-bottom: 4px;" id="newClientsMonth">0</div>
+                    <div style="font-size: 14px; color: var(--light);">Novos Este Mês</div>
+                </div>
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 12px; padding: 16px; border: 1px solid rgba(212, 175, 55, 0.3); text-align: center;">
+                    <div style="font-size: 32px; font-weight: 800; color: #f59e0b; margin-bottom: 4px;" id="clientsWithProcesses">0</div>
+                    <div style="font-size: 14px; color: var(--light);">Com Processos</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deadlines Section -->
+        <section id="section-deadlines" class="section-content fade-in-up">
+            <div style="margin-bottom: 32px;">
+                <h2 style="font-size: 36px; font-weight: 800; color: var(--light); margin: 0 0 8px 0;">Prazos e Agenda</h2>
+                <p style="font-size: 18px; color: var(--gray-300); margin: 0;">Controle de prazos jurídicos e agenda de atividades</p>
+            </div>
+
+            <!-- Filtros e Controles -->
+            <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 12px; padding: 16px; margin-bottom: 16px; border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 8px 32px rgba(212, 175, 55, 0.1);">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px;">
+                    <div>
+                        <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Status</label>
+                        <select id="filterDeadlineStatus" style="width: 100%; padding: 8px 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 12px; outline: none;">
+                            <option value="">Todos os status</option>
+                            <option value="pendente">Pendente</option>
+                            <option value="em_andamento">Em Andamento</option>
+                            <option value="concluido">Concluído</option>
+                            <option value="vencido">Vencido</option>
+                            <option value="cancelado">Cancelado</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Responsável</label>
+                        <select id="filterDeadlineResponsible" style="width: 100%; padding: 8px 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 12px; outline: none;">
+                            <option value="">Todos os responsáveis</option>
+                            <option value="Gabriela Schiavi">Gabriela Schiavi</option>
+                            <option value="Juliana Medeiros">Juliana Medeiros</option>
+                            <option value="Breno Lima">Breno Lima</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Tipo de Prazo</label>
+                        <select id="filterDeadlineType" style="width: 100%; padding: 8px 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 12px; outline: none;">
+                            <option value="">Todos os tipos</option>
+                            <option value="peticao_inicial">Petição Inicial</option>
+                            <option value="contestacao">Contestação</option>
+                            <option value="audiencia">Audiência</option>
+                            <option value="pericia">Perícia</option>
+                            <option value="recurso">Recurso</option>
+                            <option value="sentenca">Sentença</option>
+                            <option value="execucao">Execução</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Período</label>
+                        <select id="filterDeadlinePeriod" style="width: 100%; padding: 8px 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 12px; outline: none;">
+                            <option value="">Todos os períodos</option>
+                            <option value="hoje">Hoje</option>
+                            <option value="semana">Esta Semana</option>
+                            <option value="mes">Este Mês</option>
+                            <option value="vencidos">Vencidos</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                    <button onclick="applyDeadlineFilters()" style="padding: 8px 16px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--dark); border: none; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">
+                        🔍 Aplicar Filtros
+                    </button>
+                    <button onclick="clearDeadlineFilters()" style="padding: 8px 16px; background: rgba(107, 114, 128, 0.2); color: var(--light); border: 1px solid rgba(107, 114, 128, 0.3); border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">
+                        🗑️ Limpar
+                    </button>
+                    <button onclick="addNewDeadline()" style="padding: 8px 16px; background: rgba(34, 197, 94, 0.2); color: var(--light); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">
+                        ➕ Novo Prazo
+                    </button>
+                    <div style="margin-left: auto; font-size: 11px; color: var(--gray-300);" id="deadlineResults">
+                        Mostrando todos os prazos
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estatísticas dos Prazos -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px;">
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 8px; padding: 12px; border: 1px solid rgba(212, 175, 55, 0.3); text-align: center;">
+                    <div style="font-size: 24px; font-weight: 800; color: #ef4444; margin-bottom: 2px;" id="overdueDeadlines">0</div>
+                    <div style="font-size: 10px; color: var(--light);">Vencidos</div>
+                </div>
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 8px; padding: 12px; border: 1px solid rgba(212, 175, 55, 0.3); text-align: center;">
+                    <div style="font-size: 24px; font-weight: 800; color: #f59e0b; margin-bottom: 2px;" id="todayDeadlines">0</div>
+                    <div style="font-size: 10px; color: var(--light);">Hoje</div>
+                </div>
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 8px; padding: 12px; border: 1px solid rgba(212, 175, 55, 0.3); text-align: center;">
+                    <div style="font-size: 24px; font-weight: 800; color: #3b82f6; margin-bottom: 2px;" id="pendingDeadlines">0</div>
+                    <div style="font-size: 10px; color: var(--light);">Pendentes</div>
+                </div>
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 8px; padding: 12px; border: 1px solid rgba(212, 175, 55, 0.3); text-align: center;">
+                    <div style="font-size: 24px; font-weight: 800; color: #10b981; margin-bottom: 2px;" id="completedDeadlines">0</div>
+                    <div style="font-size: 10px; color: var(--light);">Concluídos</div>
+                </div>
+            </div>
+
+            <!-- Lista de Prazos -->
+            <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 12px; padding: 16px; border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 8px 32px rgba(212, 175, 55, 0.1);">
+                <div id="deadlinesList" style="min-height: 500px; max-height: 800px; overflow-y: auto; overflow-x: hidden;">
+                    <!-- Prazos serão carregados aqui -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Processes Section -->
+        <section id="section-processes" class="section-content fade-in-up">
+            <div style="margin-bottom: 12px; flex-shrink: 0;">
+                <h2 style="font-size: 20px; font-weight: 800; color: var(--light); margin: 0 0 4px 0;">Todos os Processos</h2>
+                <p style="font-size: 11px; color: var(--gray-300); margin: 0;">Gerencie e acompanhe todos os processos jurídicos</p>
+            </div>
+
+            <!-- Estatísticas Rápidas -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 12px; flex-shrink: 0;">
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 8px; padding: 10px; border: 1px solid rgba(212, 175, 55, 0.3); text-align: center;">
+                    <div style="font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 2px;" id="processStatsTotal">0</div>
+                    <div style="font-size: 9px; color: var(--light);">Total</div>
+                </div>
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 8px; padding: 10px; border: 1px solid rgba(212, 175, 55, 0.3); text-align: center;">
+                    <div style="font-size: 20px; font-weight: 800; color: #f59e0b; margin-bottom: 2px;" id="processStatsUrgent">0</div>
+                    <div style="font-size: 9px; color: var(--light);">Urgentes</div>
+                </div>
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 8px; padding: 10px; border: 1px solid rgba(212, 175, 55, 0.3); text-align: center;">
+                    <div style="font-size: 20px; font-weight: 800; color: var(--secondary); margin-bottom: 2px;" id="processStatsProgress">0</div>
+                    <div style="font-size: 9px; color: var(--light);">Em Andamento</div>
+                </div>
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 8px; padding: 10px; border: 1px solid rgba(212, 175, 55, 0.3); text-align: center;">
+                    <div style="font-size: 20px; font-weight: 800; color: #10b981; margin-bottom: 2px;" id="processStatsCompleted">0</div>
+                    <div style="font-size: 9px; color: var(--light);">Concluídos</div>
+                </div>
+            </div>
+
+            <!-- Filtros e Controles -->
+            <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 12px; padding: 12px; margin-bottom: 12px; border: 1px solid rgba(212, 175, 55, 0.3); flex-shrink: 0;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 8px;">
+                    <div>
+                        <label style="display: block; font-size: 9px; color: var(--primary); margin-bottom: 3px; font-weight: 600;">Buscar</label>
+                        <input type="text" id="searchProcess" placeholder="Título ou número..." style="width: 100%; padding: 6px 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; color: var(--light); font-size: 11px; outline: none;" oninput="filterProcesses()">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 9px; color: var(--primary); margin-bottom: 3px; font-weight: 600;">Status</label>
+                        <select id="filterStatus" style="width: 100%; padding: 6px 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; color: var(--light); font-size: 11px; outline: none;" onchange="filterProcesses()">
+                            <option value="">Todos</option>
+                            <option value="em_andamento">Em Andamento</option>
+                            <option value="concluido">Concluído</option>
+                            <option value="arquivado">Arquivado</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 9px; color: var(--primary); margin-bottom: 3px; font-weight: 600;">Tipo</label>
+                        <select id="filterType" style="width: 100%; padding: 6px 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; color: var(--light); font-size: 11px; outline: none;" onchange="filterProcesses()">
+                            <option value="">Todos</option>
+                            <option value="trabalhista">Trabalhista</option>
+                            <option value="civil">Civil</option>
+                            <option value="familia">Família</option>
+                            <option value="penal">Penal</option>
+                            <option value="consumidor">Consumidor</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 9px; color: var(--primary); margin-bottom: 3px; font-weight: 600;">Cliente</label>
+                        <select id="filterClient" style="width: 100%; padding: 6px 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; color: var(--light); font-size: 11px; outline: none;" onchange="filterProcesses()">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 9px; color: var(--primary); margin-bottom: 3px; font-weight: 600;">Ordenar</label>
+                        <select id="sortProcesses" style="width: 100%; padding: 6px 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; color: var(--light); font-size: 11px; outline: none;" onchange="filterProcesses()">
+                            <option value="deadline">Prazo Próximo</option>
+                            <option value="recent">Mais Recentes</option>
+                            <option value="progress">Progresso</option>
+                            <option value="client">Cliente A-Z</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 9px; color: var(--primary); margin-bottom: 3px; font-weight: 600;">Urgência</label>
+                        <select id="filterUrgency" style="width: 100%; padding: 6px 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; color: var(--light); font-size: 11px; outline: none;" onchange="filterProcesses()">
+                            <option value="">Todas</option>
+                            <option value="urgent">Urgentes (≤7 dias)</option>
+                            <option value="soon">Em Breve (≤30 dias)</option>
+                            <option value="normal">Normal</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+                    <button onclick="clearProcessFilters()" style="padding: 6px 12px; background: rgba(107, 114, 128, 0.2); color: var(--light); border: 1px solid rgba(107, 114, 128, 0.3); border-radius: 6px; font-size: 10px; cursor: pointer;">
+                        🗑️ Limpar Filtros
+                    </button>
+                    <div style="font-size: 10px; color: var(--gray-300);" id="processCount">0 processos encontrados</div>
+                </div>
+            </div>
+            
+            <!-- Lista de Processos -->
+            <div class="process-section" style="flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden;">
+                <div class="process-list" id="processesListFull" style="flex: 1; overflow-y: auto; overflow-x: hidden;">
+                    <!-- Processos serão carregados aqui -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Action Button -->
+    <div class="fab" onclick="toggleMenu()">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+    </div>
+
+    <!-- Floating Menu -->
+    <div class="floating-menu" id="floatingMenu">
+        <a href="#" class="menu-item" onclick="showSection('dashboard'); toggleMenu(); return false;">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+            </svg>
+            Dashboard
+        </a>
+        
+        <a href="#" class="menu-item" onclick="showSection('processes'); toggleMenu(); return false;">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            Processos
+        </a>
+        
+        <a href="#" class="menu-item" onclick="showSection('clients'); toggleMenu(); return false;">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+            </svg>
+            Clientes
+        </a>
+        
+        <a href="#" class="menu-item" onclick="showSection('calendar'); toggleMenu(); return false;">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            Calendário
+        </a>
+        
+        <a href="#" class="menu-item" onclick="showSection('deadlines'); toggleMenu(); return false;">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            Prazos
+        </a>
+        
+        <a href="#" class="menu-item" onclick="showSection('reports'); toggleMenu(); return false;">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+            </svg>
+            Relatórios
+        </a>
+        
+        <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); margin: 8px 0;"></div>
+        
+        <a href="#" class="menu-item" onclick="logout(); toggleMenu(); return false;" style="color: var(--danger);">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+            </svg>
+            Sair
+        </a>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="processModal">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                <h2 style="font-size: 24px; font-weight: 700; color: var(--light); margin: 0;" id="modalTitle">Jornada do Processo</h2>
+                <button onclick="closeModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: var(--gray-500);">&times;</button>
+            </div>
+            
+            <div id="modalContent">
+                <!-- Conteúdo do modal será carregado aqui -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Verificar se o usuário está logado
+        function checkSession() {
+            // Tentar primeiro localStorage, depois sessionStorage
+            let user = localStorage.getItem('user') || sessionStorage.getItem('user');
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            return JSON.parse(user);
+        }
+
+        // Carregar dados do usuário
+        function loadUserData() {
+            const user = checkSession();
+            if (!user) return;
+
+            document.getElementById('userName').textContent = user.name;
+            document.getElementById('userInitials').textContent = user.name.split(' ').map(n => n[0]).join('').substring(0, 2);
+        }
+
+        // Toggle floating menu
+        function toggleMenu() {
+            const menu = document.getElementById('floatingMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Toggle user menu (placeholder)
+        function toggleUserMenu() {
+            // Implementar menu do usuário se necessário
+        }
+
+        // Atualizar página ao clicar no logo
+        function refreshPage() {
+            window.location.reload();
+        }
+
+        // Navegação entre seções
+        function showSection(sectionName) {
+            console.log('🔍 Mostrando seção:', sectionName);
+            
+            // Esconder todas as seções
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.remove('active');
+                // Não forçar display aqui, deixar o CSS fazer o trabalho
+            });
+            
+            // Remover classe active de todos os itens do sidebar
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Carregar conteúdo específico da seção ANTES de mostrar
+            switch(sectionName) {
+                case 'processes':
+                    loadProcesses();
+                    break;
+                case 'deadlines':
+                    loadDeadlinesData();
+                    break;
+                case 'clients':
+                    loadClientsData();
+                    break;
+                case 'calendar':
+                    loadCalendar();
+                    break;
+                case 'reports':
+                    loadReports();
+                    break;
+                case 'dashboard':
+                    loadProcesses();
+                    break;
+            }
+            
+            // Mostrar seção selecionada
+            const targetSection = document.getElementById(`section-${sectionName}`);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                console.log('✅ Seção exibida:', sectionName);
+            } else {
+                console.error('❌ Seção não encontrada:', `section-${sectionName}`);
+            }
+            
+            // Marcar item do sidebar como ativo
+            const sidebarItems = document.querySelectorAll('.sidebar-item');
+            sidebarItems.forEach(item => {
+                const onclickAttr = item.getAttribute('onclick');
+                if (onclickAttr) {
+                    if (onclickAttr.includes(`showProcesses()`) && sectionName === 'processes') {
+                        item.classList.add('active');
+                    } else if (onclickAttr.includes(`showClients()`) && sectionName === 'clients') {
+                        item.classList.add('active');
+                    } else if (onclickAttr.includes(`showCalendar()`) && sectionName === 'calendar') {
+                        item.classList.add('active');
+                    } else if (onclickAttr.includes(`showSection('deadlines')`) && sectionName === 'deadlines') {
+                        item.classList.add('active');
+                    } else if (onclickAttr.includes(`showReports()`) && sectionName === 'reports') {
+                        item.classList.add('active');
+                    } else if (sectionName === 'dashboard') {
+                        // Marcar o primeiro item como ativo se for dashboard
+                        if (onclickAttr.includes(`showProcesses()`)) {
+                            item.classList.add('active');
+                        }
+                    }
+                }
+            });
+            
+            // Fechar menu flutuante
+            const floatingMenu = document.getElementById('floatingMenu');
+            if (floatingMenu) {
+                floatingMenu.classList.remove('active');
+            }
+        }
+
+        // Dados de processos (global)
+        const processesData = [
+            {
+                id: 1,
+                title: "Processo Trabalhista - Rescisão",
+                type: "trabalhista",
+                status: "em_andamento",
+                progress: 65,
+                currentPhase: "Audiência",
+                nextDeadline: "2025-02-15",
+                value: "R$ 15.000,00",
+                clientName: "João Silva"
+            },
+            {
+                id: 2,
+                title: "Processo Civil - Danos Morais",
+                type: "civil",
+                status: "em_andamento",
+                progress: 30,
+                currentPhase: "Contestação",
+                nextDeadline: "2025-02-20",
+                value: "R$ 8.000,00",
+                clientName: "Maria Santos"
+            },
+            {
+                id: 3,
+                title: "Processo de Família - Divórcio",
+                type: "familia",
+                status: "concluido",
+                progress: 100,
+                currentPhase: "Concluído",
+                nextDeadline: null,
+                value: "R$ 5.000,00",
+                clientName: "Carlos Lima"
+            },
+            {
+                id: 4,
+                title: "Processo Penal - Defesa",
+                type: "penal",
+                status: "em_andamento",
+                progress: 45,
+                currentPhase: "Fase Instrutória",
+                nextDeadline: "2025-03-10",
+                value: "R$ 12.000,00",
+                clientName: "Ana Costa"
+            },
+            {
+                id: 5,
+                title: "Processo Consumidor - Cobrança",
+                type: "consumidor",
+                status: "em_andamento",
+                progress: 20,
+                currentPhase: "Petição Inicial",
+                nextDeadline: "2025-02-25",
+                value: "R$ 3.500,00",
+                clientName: "Pedro Oliveira"
+            },
+            {
+                id: 6,
+                title: "Processo Trabalhista - Horas Extras",
+                type: "trabalhista",
+                status: "em_andamento",
+                progress: 75,
+                currentPhase: "Perícia",
+                nextDeadline: "2025-03-05",
+                value: "R$ 7.200,00",
+                clientName: "Lucia Ferreira"
+            },
+            {
+                id: 7,
+                title: "Processo Civil - Contrato",
+                type: "civil",
+                status: "concluido",
+                progress: 100,
+                currentPhase: "Concluído",
+                nextDeadline: null,
+                value: "R$ 9.800,00",
+                clientName: "Roberto Alves"
+            },
+            {
+                id: 8,
+                title: "Processo Família - Guarda",
+                type: "familia",
+                status: "em_andamento",
+                progress: 55,
+                currentPhase: "Audiência de Conciliação",
+                nextDeadline: "2025-03-15",
+                value: "R$ 4.500,00",
+                clientName: "Sandra Mendes"
+            }
+        ];
+
+        // Carregar processos
+        function loadProcesses() {
+            const user = checkSession();
+            if (!user) return;
+
+            const processesList = document.getElementById('processesList');
+            if (processesList) {
+                processesList.innerHTML = '';
+
+                processesData.forEach(process => {
+                    const processElement = document.createElement('div');
+                    processElement.className = 'process-item';
+                    
+                    const statusClass = process.status === 'concluido' ? 'status-completed' : 'status-active';
+                    const statusText = process.status === 'concluido' ? 'Concluído' : 'Em Andamento';
+                    
+                    processElement.innerHTML = `
+                        <div class="process-info" onclick="showProcessJourney(${process.id})">
+                            <h4>${process.title}</h4>
+                            <p>${process.currentPhase} - ${statusText} (${process.progress}%) - ${process.clientName}</p>
+                        </div>
+                        <div class="process-badge">${process.type.toUpperCase()}</div>
+                    `;
+                    
+                    processesList.appendChild(processElement);
+                });
+            }
+
+            // Carregar processos na seção completa com formato compacto
+            loadProcessesFull(processesData);
+
+            // Carregar todos os processos no dashboard
+            loadRecentProcesses(processesData);
+            
+            // Atualizar estatísticas
+            updateStatistics(processesData);
+        }
+
+        // Variáveis globais de filtro
+        let filteredProcesses = [];
+        let allProcessesData = [];
+
+        // Carregar processos na seção completa
+        function loadProcessesFull(processes) {
+            allProcessesData = processes;
+            filteredProcesses = [...processes];
+            
+            // Popular filtro de clientes
+            populateClientFilter(processes);
+            
+            // Aplicar filtros iniciais
+            filterProcesses();
+            
+            // Atualizar estatísticas
+            updateProcessStats(processes);
+        }
+
+        // Popular filtro de clientes
+        function populateClientFilter(processes) {
+            const clientFilter = document.getElementById('filterClient');
+            if (!clientFilter) return;
+            
+            const clients = [...new Set(processes.map(p => p.clientName))].sort();
+            clientFilter.innerHTML = '<option value="">Todos</option>';
+            clients.forEach(client => {
+                const option = document.createElement('option');
+                option.value = client;
+                option.textContent = client;
+                clientFilter.appendChild(option);
+            });
+        }
+
+        // Filtrar processos
+        function filterProcesses() {
+            const search = document.getElementById('searchProcess')?.value.toLowerCase() || '';
+            const status = document.getElementById('filterStatus')?.value || '';
+            const type = document.getElementById('filterType')?.value || '';
+            const client = document.getElementById('filterClient')?.value || '';
+            const urgency = document.getElementById('filterUrgency')?.value || '';
+            const sort = document.getElementById('sortProcesses')?.value || 'deadline';
+
+            filteredProcesses = allProcessesData.filter(process => {
+                // Busca
+                if (search && !process.title.toLowerCase().includes(search) && 
+                    !(process.caseNumber && process.caseNumber.toLowerCase().includes(search))) {
+                    return false;
+                }
+                
+                // Status
+                if (status && process.status !== status) {
+                    return false;
+                }
+                
+                // Tipo
+                if (type && process.type !== type) {
+                    return false;
+                }
+                
+                // Cliente
+                if (client && process.clientName !== client) {
+                    return false;
+                }
+                
+                // Urgência
+                if (urgency) {
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+                    
+                    if (process.nextDeadline) {
+                        const deadline = new Date(process.nextDeadline);
+                        deadline.setHours(0, 0, 0, 0);
+                        const daysUntil = Math.ceil((deadline - today) / (1000 * 60 * 60 * 24));
+                        
+                        if (urgency === 'urgent' && daysUntil > 7) return false;
+                        if (urgency === 'soon' && (daysUntil <= 7 || daysUntil > 30)) return false;
+                        if (urgency === 'normal' && daysUntil <= 30) return false;
+                    } else if (urgency !== 'normal') {
+                        return false;
+                    }
+                }
+                
+                return true;
+            });
+
+            // Ordenar
+            filteredProcesses.sort((a, b) => {
+                switch(sort) {
+                    case 'deadline':
+                        if (!a.nextDeadline) return 1;
+                        if (!b.nextDeadline) return -1;
+                        return new Date(a.nextDeadline) - new Date(b.nextDeadline);
+                    case 'recent':
+                        return (b.createdAt || 0) - (a.createdAt || 0);
+                    case 'progress':
+                        return b.progress - a.progress;
+                    case 'client':
+                        return a.clientName.localeCompare(b.clientName);
+                    default:
+                        return 0;
+                }
+            });
+
+            renderProcessesList();
+            updateProcessCount();
+        }
+
+        // Renderizar lista de processos
+        function renderProcessesList() {
+            const processesListFull = document.getElementById('processesListFull');
+            if (!processesListFull) return;
+            
+            processesListFull.innerHTML = '';
+            
+            if (filteredProcesses.length === 0) {
+                processesListFull.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: var(--gray-400);">
+                        <div style="font-size: 48px; margin-bottom: 16px;">🔍</div>
+                        <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">Nenhum processo encontrado</div>
+                        <div style="font-size: 12px;">Tente ajustar os filtros de busca</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredProcesses.forEach(process => {
+                const processElement = createProcessCard(process);
+                processesListFull.appendChild(processElement);
+            });
+        }
+
+        // Criar card de processo melhorado
+        function createProcessCard(process) {
+            const card = document.createElement('div');
+            card.className = 'process-item';
+            
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            let urgencyLevel = 'normal';
+            let daysUntilDeadline = null;
+            let urgencyBadge = '';
+            
+            if (process.nextDeadline) {
+                const deadline = new Date(process.nextDeadline);
+                deadline.setHours(0, 0, 0, 0);
+                daysUntilDeadline = Math.ceil((deadline - today) / (1000 * 60 * 60 * 24));
+                
+                if (daysUntilDeadline < 0) {
+                    urgencyLevel = 'overdue';
+                    urgencyBadge = '<span style="background: rgba(239, 68, 68, 0.2); color: #ef4444; padding: 2px 6px; border-radius: 4px; font-size: 9px; font-weight: 700;">VENCIDO</span>';
+                } else if (daysUntilDeadline <= 7) {
+                    urgencyLevel = 'urgent';
+                    urgencyBadge = `<span style="background: rgba(239, 68, 68, 0.2); color: #ef4444; padding: 2px 6px; border-radius: 4px; font-size: 9px; font-weight: 700;">URGENTE (${daysUntilDeadline}d)</span>`;
+                } else if (daysUntilDeadline <= 30) {
+                    urgencyLevel = 'soon';
+                    urgencyBadge = `<span style="background: rgba(245, 158, 11, 0.2); color: #f59e0b; padding: 2px 6px; border-radius: 4px; font-size: 9px; font-weight: 700;">EM BREVE (${daysUntilDeadline}d)</span>`;
+                }
+            }
+            
+            const statusClass = process.status === 'concluido' ? 'status-completed' : 'status-active';
+            const statusText = process.status === 'concluido' ? 'Concluído' : 'Em Andamento';
+            const statusColor = process.status === 'concluido' ? '#10b981' : '#f59e0b';
+            
+            const typeColors = {
+                'trabalhista': '#3b82f6',
+                'civil': '#8b5cf6',
+                'familia': '#ec4899',
+                'penal': '#ef4444',
+                'consumidor': '#10b981'
+            };
+            
+            const typeColor = typeColors[process.type] || '#6b7280';
+            const typeNames = {
+                'trabalhista': 'Trabalhista',
+                'civil': 'Civil',
+                'familia': 'Família',
+                'penal': 'Penal',
+                'consumidor': 'Consumidor'
+            };
+            
+            card.innerHTML = `
+                <div style="display: flex; gap: 12px; align-items: start; width: 100%;">
+                    <div style="flex: 1; min-width: 0;">
+                        <div style="display: flex; align-items: start; justify-content: space-between; margin-bottom: 6px; gap: 8px;">
+                            <h4 style="font-size: 14px; font-weight: 700; color: var(--light); margin: 0; flex: 1; cursor: pointer;" onclick="showProcessJourney(${process.id})">${process.title}</h4>
+                            ${urgencyBadge}
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; font-size: 10px; color: var(--gray-300);">
+                            <span style="display: flex; align-items: center; gap: 4px;">
+                                <span style="color: ${statusColor};">●</span> ${statusText}
+                            </span>
+                            <span>|</span>
+                            <span>${process.currentPhase}</span>
+                            ${process.progress ? `<span>|</span><span>${process.progress}% concluído</span>` : ''}
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 10px; color: var(--gray-400);">
+                            <span>👤 ${process.clientName}</span>
+                            ${process.value ? `<span>|</span><span>💰 ${process.value}</span>` : ''}
+                            ${process.nextDeadline ? `<span>|</span><span>📅 ${formatDate(process.nextDeadline)}</span>` : ''}
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; flex-shrink: 0;">
+                        <div class="process-badge" style="background: ${typeColor}20; color: ${typeColor}; border-color: ${typeColor}40;">
+                            ${typeNames[process.type] || process.type.toUpperCase()}
+                        </div>
+                        ${process.progress ? `
+                            <div style="width: 60px; height: 4px; background: rgba(212, 175, 55, 0.2); border-radius: 2px; overflow: hidden;">
+                                <div style="width: ${process.progress}%; height: 100%; background: linear-gradient(90deg, ${typeColor}, ${typeColor}dd); transition: width 0.3s;"></div>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Formatar data
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+        }
+
+        // Limpar filtros
+        function clearProcessFilters() {
+            document.getElementById('searchProcess').value = '';
+            document.getElementById('filterStatus').value = '';
+            document.getElementById('filterType').value = '';
+            document.getElementById('filterClient').value = '';
+            document.getElementById('filterUrgency').value = '';
+            document.getElementById('sortProcesses').value = 'deadline';
+            filterProcesses();
+        }
+
+        // Atualizar contador
+        function updateProcessCount() {
+            const countEl = document.getElementById('processCount');
+            if (countEl) {
+                const total = allProcessesData.length;
+                const filtered = filteredProcesses.length;
+                if (filtered === total) {
+                    countEl.textContent = `${total} processo${total !== 1 ? 's' : ''}`;
+                } else {
+                    countEl.textContent = `${filtered} de ${total} processo${total !== 1 ? 's' : ''}`;
+                }
+            }
+        }
+
+        // Atualizar estatísticas
+        function updateProcessStats(processes) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            const urgent = processes.filter(p => {
+                if (!p.nextDeadline) return false;
+                const deadline = new Date(p.nextDeadline);
+                deadline.setHours(0, 0, 0, 0);
+                const daysUntil = Math.ceil((deadline - today) / (1000 * 60 * 60 * 24));
+                return daysUntil <= 7 && daysUntil >= 0;
+            }).length;
+            
+            const inProgress = processes.filter(p => p.status === 'em_andamento').length;
+            const completed = processes.filter(p => p.status === 'concluido').length;
+            
+            const totalEl = document.getElementById('processStatsTotal');
+            const urgentEl = document.getElementById('processStatsUrgent');
+            const progressEl = document.getElementById('processStatsProgress');
+            const completedEl = document.getElementById('processStatsCompleted');
+            
+            if (totalEl) totalEl.textContent = processes.length;
+            if (urgentEl) urgentEl.textContent = urgent;
+            if (progressEl) progressEl.textContent = inProgress;
+            if (completedEl) completedEl.textContent = completed;
+        }
+
+        // Carregar processos recentes
+        function loadRecentProcesses(processes) {
+            const processList = document.getElementById('processList');
+            processList.innerHTML = '';
+
+            processes.forEach(process => {
+                const processElement = document.createElement('div');
+                processElement.className = 'process-item';
+                
+                const statusClass = process.status === 'concluido' ? 'status-completed' : 'status-active';
+                const statusText = process.status === 'concluido' ? 'Concluído' : 'Em Andamento';
+                
+                processElement.innerHTML = `
+                    <div class="process-info" onclick="showProcessJourney(${process.id})">
+                        <h4>${process.title}</h4>
+                        <p>${process.currentPhase} - ${statusText} - ${process.clientName}</p>
+                    </div>
+                    <div class="process-badge">${process.type.toUpperCase()}</div>
+                `;
+                
+                processList.appendChild(processElement);
+            });
+        }
+
+        // Atualizar estatísticas
+        function updateStatistics(processes) {
+            const total = processes.length;
+            const inProgress = processes.filter(p => p.status === 'em_andamento').length;
+            const completed = processes.filter(p => p.status === 'concluido').length;
+
+            document.getElementById('totalProcesses').textContent = total;
+            document.getElementById('processesInProgress').textContent = inProgress;
+            document.getElementById('completedProcesses').textContent = completed;
+        }
+
+        // Funções do menu lateral
+        function showProcesses() {
+            showSection('processes');
+        }
+        
+        function showClients() {
+            showSection('clients');
+        }
+        
+        function showCalendar() {
+            showSection('calendar');
+        }
+        
+        function showDeadlines() {
+            showSection('deadlines');
+        }
+        
+        function showReports() {
+            showSection('reports');
+        }
+        
+        // Carregar dados dos clientes
+        function loadClientsData() {
+            const clientsList = document.getElementById('clientsList');
+            const totalClientsEl = document.getElementById('totalClients');
+            const activeClientsEl = document.getElementById('activeClients');
+            const newClientsMonthEl = document.getElementById('newClientsMonth');
+            const clientsWithProcessesEl = document.getElementById('clientsWithProcesses');
+            
+            if (!clientsList) return;
+            
+            // Buscar todos os clientes do banco de dados
+            const allUsers = usersDatabase.getAllUsers();
+            const clients = Object.values(allUsers).filter(u => u.role === 'cliente');
+            
+            // Atualizar estatísticas
+            if (totalClientsEl) totalClientsEl.textContent = clients.length;
+            if (activeClientsEl) activeClientsEl.textContent = clients.length;
+            if (newClientsMonthEl) newClientsMonthEl.textContent = clients.length;
+            
+            // Contar clientes com processos
+            const allProcesses = processesDatabase.getAllProcesses();
+            const clientIds = new Set(allProcesses.map(p => p.clientId));
+            if (clientsWithProcessesEl) clientsWithProcessesEl.textContent = clientIds.size;
+            
+            if (clients.length === 0) {
+                clientsList.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--gray-300);">Nenhum cliente encontrado</div>';
+                return;
+            }
+            
+            clientsList.innerHTML = '';
+            clients.forEach(client => {
+                const clientElement = document.createElement('div');
+                clientElement.style.cssText = `
+                    padding: 12px;
+                    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    background: rgba(212, 175, 55, 0.05);
+                    border-radius: 8px;
+                    margin-bottom: 8px;
+                `;
+                
+                const initials = (client.name[0] + (client.lastName ? client.lastName[0] : '')).toUpperCase();
+                const processCount = allProcesses.filter(p => p.clientId === client.id).length;
+                
+                clientElement.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 12px; flex: 1;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--dark); font-weight: 600; font-size: 14px;">
+                            ${initials}
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600; color: var(--light); font-size: 14px;">${client.name} ${client.lastName || ''}</div>
+                            <div style="font-size: 12px; color: var(--gray-300);">${client.email}</div>
+                            <div style="font-size: 11px; color: var(--gray-400); margin-top: 4px;">CPF: ${client.cpf} | ${processCount} processo(s)</div>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 10px; padding: 4px 8px; border-radius: 4px; background: rgba(34, 197, 94, 0.2); color: #10b981; display: inline-block;">
+                            Ativo
+                        </div>
+                    </div>
+                `;
+                
+                clientElement.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(4px)';
+                    this.style.boxShadow = '0 4px 12px rgba(212, 175, 55, 0.2)';
+                });
+                
+                clientElement.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                    this.style.boxShadow = 'none';
+                });
+                
+                clientsList.appendChild(clientElement);
+            });
+            
+            // Atualizar contador
+            const clientsCount = document.getElementById('clientsCount');
+            if (clientsCount) {
+                clientsCount.textContent = `${clients.length} cliente${clients.length !== 1 ? 's' : ''} encontrado${clients.length !== 1 ? 's' : ''}`;
+            }
+        }
+        
+        // Buscar clientes
+        function searchClients() {
+            const searchTerm = document.getElementById('searchClient').value.toLowerCase();
+            const filterType = document.getElementById('filterClientType').value;
+            
+            const allUsers = usersDatabase.getAllUsers();
+            let clients = Object.values(allUsers).filter(u => u.role === 'cliente');
+            
+            // Filtrar por busca
+            if (searchTerm) {
+                clients = clients.filter(c => 
+                    c.name.toLowerCase().includes(searchTerm) ||
+                    (c.lastName && c.lastName.toLowerCase().includes(searchTerm)) ||
+                    c.email.toLowerCase().includes(searchTerm) ||
+                    c.cpf.includes(searchTerm)
+                );
+            }
+            
+            // Filtrar por tipo (se necessário)
+            // Por enquanto não há filtro de tipo implementado no banco
+            
+            loadClientsList(clients);
+        }
+        
+        // Carregar lista de clientes filtrada
+        function loadClientsList(clients) {
+            const clientsList = document.getElementById('clientsList');
+            if (!clientsList) return;
+            
+            const allProcesses = processesDatabase.getAllProcesses();
+            
+            if (clients.length === 0) {
+                clientsList.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--gray-300);">Nenhum cliente encontrado</div>';
+                return;
+            }
+            
+            clientsList.innerHTML = '';
+            clients.forEach(client => {
+                const clientElement = document.createElement('div');
+                clientElement.style.cssText = `
+                    padding: 12px;
+                    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    background: rgba(212, 175, 55, 0.05);
+                    border-radius: 8px;
+                    margin-bottom: 8px;
+                `;
+                
+                const initials = (client.name[0] + (client.lastName ? client.lastName[0] : '')).toUpperCase();
+                const processCount = allProcesses.filter(p => p.clientId === client.id).length;
+                
+                clientElement.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 12px; flex: 1;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--dark); font-weight: 600; font-size: 14px;">
+                            ${initials}
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600; color: var(--light); font-size: 14px;">${client.name} ${client.lastName || ''}</div>
+                            <div style="font-size: 12px; color: var(--gray-300);">${client.email}</div>
+                            <div style="font-size: 11px; color: var(--gray-400); margin-top: 4px;">CPF: ${client.cpf} | ${processCount} processo(s)</div>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-size: 10px; padding: 4px 8px; border-radius: 4px; background: rgba(34, 197, 94, 0.2); color: #10b981; display: inline-block;">
+                            Ativo
+                        </div>
+                    </div>
+                `;
+                
+                clientsList.appendChild(clientElement);
+            });
+            
+            const clientsCount = document.getElementById('clientsCount');
+            if (clientsCount) {
+                clientsCount.textContent = `${clients.length} cliente${clients.length !== 1 ? 's' : ''} encontrado${clients.length !== 1 ? 's' : ''}`;
+            }
+        }
+        
+        // Limpar filtros de clientes
+        function clearClientFilters() {
+            document.getElementById('searchClient').value = '';
+            document.getElementById('filterClientType').value = '';
+            loadClientsData();
+        }
+        
+        // Adicionar cliente
+        function addClient(event) {
+            event.preventDefault();
+            alert('Funcionalidade de cadastro de cliente será implementada em breve.');
+            // Aqui você implementaria a lógica real de cadastro
+        }
+        
+        // Variáveis globais do calendário
+        let currentCalendarMonth = new Date().getMonth();
+        let currentCalendarYear = new Date().getFullYear();
+        let calendarEvents = [];
+
+        // Carregar calendário completo
+        function loadCalendar() {
+            const user = checkSession();
+            if (!user) return;
+
+            const allProcesses = processesDatabase.getAllProcesses();
+            const userProcesses = allProcesses.filter(p => p.assignedLawyer === user.id || user.type === 'admin');
+            
+            // Coletar todos os eventos
+            calendarEvents = [];
+            userProcesses.forEach(process => {
+                if (process.events && process.events.length > 0) {
+                    process.events.forEach(event => {
+                        if (event.type === 'audiência' || event.type === 'audiencia') {
+                            calendarEvents.push({
+                                id: `${process.id}-${event.date}-${event.time}`,
+                                ...event,
+                                processTitle: process.title,
+                                processId: process.id,
+                                caseNumber: process.caseNumber,
+                                clientName: getClientName(process.clientId),
+                                responsibleLawyer: event.responsibleLawyer || process.assignedLawyer || null,
+                                responsibleLawyerName: event.responsibleLawyerName || (event.responsibleLawyer ? getLawyerName(event.responsibleLawyer) : null) || (process.assignedLawyer ? getLawyerName(process.assignedLawyer) : null)
+                            });
+                        }
+                    });
+                }
+            });
+            
+            // Criar seção de calendário se não existir
+            let calendarSection = document.getElementById('section-calendar');
+            if (!calendarSection) {
+                const mainContent = document.querySelector('.main-content');
+                calendarSection = document.createElement('section');
+                calendarSection.id = 'section-calendar';
+                calendarSection.className = 'section-content fade-in-up';
+                mainContent.appendChild(calendarSection);
+            }
+            
+            renderCalendar();
+        }
+        
+        // Renderizar calendário mensal
+        function renderCalendar() {
+            const calendarSection = document.getElementById('section-calendar');
+            if (!calendarSection) return;
+            
+            const monthNames = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 
+                                'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+            const dayNames = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+            
+            const firstDay = new Date(currentCalendarYear, currentCalendarMonth, 1);
+            const lastDay = new Date(currentCalendarYear, currentCalendarMonth + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startingDayOfWeek = firstDay.getDay();
+            
+            // Filtrar eventos do mês atual
+            const monthEvents = calendarEvents.filter(event => {
+                const eventDate = new Date(event.date);
+                return eventDate.getMonth() === currentCalendarMonth && 
+                       eventDate.getFullYear() === currentCalendarYear;
+            });
+            
+            // Agrupar eventos por dia
+            const eventsByDay = {};
+            monthEvents.forEach(event => {
+                const day = new Date(event.date).getDate();
+                if (!eventsByDay[day]) {
+                    eventsByDay[day] = [];
+                }
+                eventsByDay[day].push(event);
+            });
+            
+            let calendarHTML = `
+                <div style="margin-bottom: 12px; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h2 style="font-size: 20px; font-weight: 800; color: var(--light); margin: 0 0 4px 0;">Calendário de Audiências</h2>
+                        <p style="font-size: 11px; color: var(--gray-300); margin: 0;">Gerencie e acompanhe suas audiências</p>
+                    </div>
+                    <button onclick="openNewAudienceModal()" style="padding: 8px 16px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--dark); border: none; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">
+                        ➕ Nova Audiência
+                    </button>
+                </div>
+                
+                <!-- Controles de navegação -->
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 12px; padding: 12px; margin-bottom: 12px; border: 1px solid rgba(212, 175, 55, 0.3); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;">
+                    <button onclick="previousMonth()" style="padding: 6px 12px; background: rgba(212, 175, 55, 0.1); color: var(--light); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; font-size: 11px;">
+                        ← Mês Anterior
+                    </button>
+                    <h3 style="font-size: 16px; font-weight: 700; color: var(--primary); margin: 0;">
+                        ${monthNames[currentCalendarMonth]} ${currentCalendarYear}
+                    </h3>
+                    <button onclick="nextMonth()" style="padding: 6px 12px; background: rgba(212, 175, 55, 0.1); color: var(--light); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 6px; cursor: pointer; transition: all 0.3s ease; font-size: 11px;">
+                        Próximo Mês →
+                    </button>
+                </div>
+                
+                <!-- Calendário -->
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 12px; padding: 12px; border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 8px 32px rgba(212, 175, 55, 0.1); flex: 1; min-height: 0; display: flex; flex-direction: column;">
+                    <!-- Cabeçalho dos dias da semana -->
+                    <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 8px; flex-shrink: 0;">
+                        ${dayNames.map(day => `
+                            <div style="text-align: center; font-weight: 700; color: var(--primary); font-size: 11px; padding: 4px;">
+                                ${day}
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <!-- Dias do calendário -->
+                    <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; flex: 1; min-height: 0;">
+            `;
+            
+            // Espaços vazios antes do primeiro dia
+            for (let i = 0; i < startingDayOfWeek; i++) {
+                calendarHTML += '<div style="aspect-ratio: 1; padding: 4px;"></div>';
+            }
+            
+            // Dias do mês
+            for (let day = 1; day <= daysInMonth; day++) {
+                const isToday = day === new Date().getDate() && 
+                               currentCalendarMonth === new Date().getMonth() && 
+                               currentCalendarYear === new Date().getFullYear();
+                const dayEvents = eventsByDay[day] || [];
+                const hasEvents = dayEvents.length > 0;
+                
+                calendarHTML += `
+                    <div style="aspect-ratio: 1; padding: 4px; border: 1px solid ${isToday ? 'var(--primary)' : 'rgba(212, 175, 55, 0.1)'}; border-radius: 6px; background: ${isToday ? 'rgba(212, 175, 55, 0.1)' : 'rgba(0, 0, 0, 0.2)'}; cursor: pointer; transition: all 0.3s ease; position: relative; display: flex; flex-direction: column; min-height: 0; overflow: hidden;" 
+                         onclick="openDayEvents(${day}, ${currentCalendarMonth}, ${currentCalendarYear})"
+                         onmouseover="this.style.background='rgba(212, 175, 55, 0.15)'"
+                         onmouseout="this.style.background='${isToday ? 'rgba(212, 175, 55, 0.1)' : 'rgba(0, 0, 0, 0.2)'}'">
+                        <div style="font-weight: ${isToday ? '800' : '600'}; color: ${isToday ? 'var(--primary)' : 'var(--light)'}; font-size: 12px; margin-bottom: 2px; flex-shrink: 0;">
+                            ${day}
+                        </div>
+                        ${hasEvents ? `
+                            <div style="display: flex; flex-direction: column; gap: 1px; flex: 1; min-height: 0; overflow: hidden;">
+                                ${dayEvents.slice(0, 2).map(event => `
+                                    <div style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--dark); padding: 1px 3px; border-radius: 3px; font-size: 8px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                        ${event.time || ''} ${event.description.substring(0, 10)}${event.description.length > 10 ? '...' : ''}
+                                    </div>
+                                `).join('')}
+                                ${dayEvents.length > 2 ? `
+                                    <div style="text-align: center; color: var(--primary); font-size: 8px; font-weight: 600;">
+                                        +${dayEvents.length - 2}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+            
+            calendarHTML += `
+                    </div>
+                </div>
+                
+                <!-- Lista de próximas audiências -->
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 12px; padding: 12px; margin-top: 12px; border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 8px 32px rgba(212, 175, 55, 0.1); flex: 1; min-height: 0; display: flex; flex-direction: column;">
+                    <h3 style="font-size: 14px; font-weight: 700; color: var(--light); margin: 0 0 10px 0; flex-shrink: 0;">Próximas Audiências</h3>
+                    <div id="upcomingAudiences" style="display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden;">
+                        ${getUpcomingAudiences().map(event => {
+                            const eventDate = new Date(event.date);
+                            return `
+                                <div style="display: flex; align-items: center; gap: 10px; padding: 10px; background: rgba(212, 175, 55, 0.05); border-radius: 8px; border-left: 3px solid var(--primary); cursor: pointer; flex-shrink: 0;" onclick="showAudienceDetails('${event.id}')">
+                                    <div style="width: 45px; height: 45px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--dark); font-weight: 700; flex-shrink: 0;">
+                                        <div style="font-size: 14px;">${eventDate.getDate()}</div>
+                                        <div style="font-size: 8px;">${eventDate.toLocaleDateString('pt-BR', { month: 'short' })}</div>
+                                    </div>
+                                    <div style="flex: 1; min-width: 0;">
+                                        <h4 style="font-size: 12px; font-weight: 700; color: var(--light); margin: 0 0 2px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${event.description}</h4>
+                                        <p style="font-size: 10px; color: var(--gray-300); margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${event.processTitle}</p>
+                                        ${event.time ? `<p style="font-size: 9px; color: var(--gray-400); margin: 2px 0 0 0;">⏰ ${event.time}</p>` : ''}
+                                    </div>
+                                    <div style="display: flex; gap: 4px; flex-shrink: 0;">
+                                        <button onclick="event.stopPropagation(); editAudience('${event.id}')" style="padding: 4px 8px; background: rgba(59, 130, 246, 0.2); color: var(--light); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 6px; cursor: pointer; font-size: 10px;">
+                                            ✏️
+                                        </button>
+                                        <button onclick="event.stopPropagation(); deleteAudience('${event.id}')" style="padding: 4px 8px; background: rgba(239, 68, 68, 0.2); color: var(--light); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; cursor: pointer; font-size: 10px;">
+                                            🗑️
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+            
+            calendarSection.innerHTML = calendarHTML;
+        }
+        
+        // Navegar para mês anterior
+        function previousMonth() {
+            currentCalendarMonth--;
+            if (currentCalendarMonth < 0) {
+                currentCalendarMonth = 11;
+                currentCalendarYear--;
+            }
+            renderCalendar();
+        }
+        
+        // Navegar para próximo mês
+        function nextMonth() {
+            currentCalendarMonth++;
+            if (currentCalendarMonth > 11) {
+                currentCalendarMonth = 0;
+                currentCalendarYear++;
+            }
+            renderCalendar();
+        }
+        
+        // Obter próximas audiências
+        function getUpcomingAudiences() {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            return calendarEvents
+                .filter(event => {
+                    const eventDate = new Date(event.date);
+                    eventDate.setHours(0, 0, 0, 0);
+                    return eventDate >= today;
+                })
+                .sort((a, b) => new Date(a.date) - new Date(b.date))
+                .slice(0, 10);
+        }
+        
+        // Obter nome do cliente
+        function getClientName(clientId) {
+            const allUsers = usersDatabase.getAllUsers();
+            const client = Object.values(allUsers).find(u => u.id === clientId);
+            return client ? `${client.name} ${client.lastName || ''}` : 'Cliente não encontrado';
+        }
+        
+        // Obter nome da advogada
+        function getLawyerName(lawyerId) {
+            const allUsers = usersDatabase.getAllUsers();
+            const lawyer = Object.values(allUsers).find(u => u.id === lawyerId);
+            return lawyer ? `${lawyer.name} ${lawyer.lastName || ''}` : null;
+        }
+        
+        // Abrir modal de nova audiência
+        function openNewAudienceModal() {
+            const allProcesses = processesDatabase.getAllProcesses();
+            const user = checkSession();
+            const userProcesses = allProcesses.filter(p => p.assignedLawyer === user.id || user.type === 'admin');
+            
+            let modalHTML = `
+                <div id="newAudienceModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; z-index: 2000;">
+                    <div style="background: rgba(0, 0, 0, 0.95); border-radius: 20px; padding: 32px; max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto; border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                            <h3 style="color: var(--light); margin: 0; font-size: 24px; font-weight: 700;">Nova Audiência</h3>
+                            <button onclick="closeNewAudienceModal()" style="background: none; border: none; color: var(--gray-300); font-size: 24px; cursor: pointer;">&times;</button>
+                        </div>
+                        
+                        <form id="newAudienceForm" onsubmit="saveNewAudience(event)">
+                            <div style="margin-bottom: 16px;">
+                                <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Processo *</label>
+                                <select id="audienceProcessId" required style="width: 100%; padding: 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 14px; outline: none;">
+                                    <option value="">Selecione o processo</option>
+                                    ${userProcesses.map(p => `
+                                        <option value="${p.id}">${p.title} - ${p.caseNumber}</option>
+                                    `).join('')}
+                                </select>
+                            </div>
+                            
+                            <div style="margin-bottom: 16px;">
+                                <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Advogada Responsável *</label>
+                                <select id="audienceLawyer" required style="width: 100%; padding: 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 14px; outline: none;">
+                                    <option value="">Selecione a advogada</option>
+                                    ${(() => {
+                                        const allUsers = usersDatabase.getAllUsers();
+                                        const lawyers = Object.values(allUsers).filter(u => u.role === 'gerente');
+                                        return lawyers.map(l => `
+                                            <option value="${l.id}" ${l.id === user.id ? 'selected' : ''}>${l.name} ${l.lastName || ''}${l.oab ? ' - OAB: ' + l.oab : ''}</option>
+                                        `).join('');
+                                    })()}
+                                </select>
+                            </div>
+                            
+                            <div style="margin-bottom: 16px;">
+                                <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Tipo de Audiência *</label>
+                                <select id="audienceType" required style="width: 100%; padding: 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 14px; outline: none;">
+                                    <option value="">Selecione o tipo</option>
+                                    <option value="Conciliação">Conciliação</option>
+                                    <option value="Instrução">Instrução</option>
+                                    <option value="Julgamento">Julgamento</option>
+                                    <option value="Perícia">Perícia</option>
+                                    <option value="Sustentação Oral">Sustentação Oral</option>
+                                    <option value="Outra">Outra</option>
+                                </select>
+                            </div>
+                            
+                            <div style="margin-bottom: 16px;">
+                                <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Descrição *</label>
+                                <input type="text" id="audienceDescription" required placeholder="Ex: Audiência de conciliação e instrução" style="width: 100%; padding: 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 14px; outline: none;">
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                                <div>
+                                    <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Data *</label>
+                                    <input type="date" id="audienceDate" required style="width: 100%; padding: 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 14px; outline: none;">
+                                </div>
+                                <div>
+                                    <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Hora *</label>
+                                    <input type="time" id="audienceTime" required style="width: 100%; padding: 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 14px; outline: none;">
+                                </div>
+                            </div>
+                            
+                            <div style="margin-bottom: 16px;">
+                                <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Local *</label>
+                                <input type="text" id="audienceLocation" required placeholder="Ex: Vara do Trabalho de São Paulo - Sala 1" style="width: 100%; padding: 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 14px; outline: none;">
+                            </div>
+                            
+                            <div style="margin-bottom: 24px;">
+                                <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Observações</label>
+                                <textarea id="audienceNotes" rows="3" placeholder="Informações adicionais sobre a audiência..." style="width: 100%; padding: 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 14px; outline: none; resize: vertical;"></textarea>
+                            </div>
+                            
+                            <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                                <button type="button" onclick="closeNewAudienceModal()" style="padding: 12px 24px; background: rgba(107, 114, 128, 0.2); color: var(--light); border: 1px solid rgba(107, 114, 128, 0.3); border-radius: 8px; cursor: pointer; font-weight: 600;">
+                                    Cancelar
+                                </button>
+                                <button type="submit" style="padding: 12px 24px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--dark); border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                                    Salvar Audiência
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+        
+        // Fechar modal de nova audiência
+        function closeNewAudienceModal() {
+            const modal = document.getElementById('newAudienceModal');
+            if (modal) modal.remove();
+        }
+        
+        // Salvar nova audiência
+        function saveNewAudience(event) {
+            event.preventDefault();
+            
+            const processId = document.getElementById('audienceProcessId').value;
+            const lawyerId = document.getElementById('audienceLawyer').value;
+            const description = document.getElementById('audienceDescription').value;
+            const type = document.getElementById('audienceType').value;
+            const date = document.getElementById('audienceDate').value;
+            const time = document.getElementById('audienceTime').value;
+            const location = document.getElementById('audienceLocation').value;
+            const notes = document.getElementById('audienceNotes').value;
+            
+            // Buscar processo
+            const process = processesDatabase.getProcessById(processId);
+            if (!process) {
+                alert('Processo não encontrado!');
+                return;
+            }
+            
+            // Buscar advogada responsável
+            const allUsers = usersDatabase.getAllUsers();
+            const lawyer = Object.values(allUsers).find(u => u.id === lawyerId);
+            const lawyerName = lawyer ? `${lawyer.name} ${lawyer.lastName || ''}` : 'Não informado';
+            
+            // Adicionar evento ao processo
+            if (!process.events) {
+                process.events = [];
+            }
+            
+            const newEvent = {
+                date: date,
+                time: time,
+                type: 'audiência',
+                description: `${type}: ${description}`,
+                location: location,
+                notes: notes || '',
+                responsibleLawyer: lawyerId,
+                responsibleLawyerName: lawyerName
+            };
+            
+            process.events.push(newEvent);
+            
+            // Recarregar calendário
+            closeNewAudienceModal();
+            loadCalendar();
+            
+            alert('Audiência cadastrada com sucesso!');
+        }
+        
+        // Abrir eventos do dia
+        function openDayEvents(day, month, year) {
+            const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            const dayEvents = calendarEvents.filter(e => e.date === dateStr);
+            
+            if (dayEvents.length === 0) {
+                // Se não houver eventos, oferecer criar um
+                if (confirm(`Não há audiências agendadas para ${day}/${month + 1}/${year}. Deseja criar uma nova audiência?`)) {
+                    openNewAudienceModal();
+                }
+                return;
+            }
+            
+            // Mostrar eventos do dia
+            let eventsHTML = `
+                <div id="dayEventsModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; z-index: 2000;">
+                    <div style="background: rgba(0, 0, 0, 0.95); border-radius: 20px; padding: 32px; max-width: 700px; width: 90%; max-height: 90vh; overflow-y: auto; border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                            <h3 style="color: var(--light); margin: 0; font-size: 24px; font-weight: 700;">Audiências do dia ${day}/${month + 1}/${year}</h3>
+                            <button onclick="closeDayEventsModal()" style="background: none; border: none; color: var(--gray-300); font-size: 24px; cursor: pointer;">&times;</button>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 16px;">
+            `;
+            
+            dayEvents.forEach(event => {
+                eventsHTML += `
+                    <div style="padding: 16px; background: rgba(212, 175, 55, 0.05); border-radius: 12px; border-left: 4px solid var(--primary);">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                            <div style="flex: 1;">
+                                <h4 style="font-size: 18px; font-weight: 700; color: var(--light); margin: 0 0 8px 0;">${event.description}</h4>
+                                <p style="font-size: 14px; color: var(--gray-300); margin: 0 0 4px 0;"><strong>Processo:</strong> ${event.processTitle}</p>
+                                <p style="font-size: 14px; color: var(--gray-300); margin: 0 0 4px 0;"><strong>Cliente:</strong> ${event.clientName}</p>
+                                <p style="font-size: 14px; color: var(--gray-300); margin: 0 0 4px 0;"><strong>Número:</strong> ${event.caseNumber}</p>
+                                ${event.responsibleLawyerName ? `<p style="font-size: 14px; color: var(--gray-300); margin: 0 0 4px 0;"><strong>Advogada Responsável:</strong> ${event.responsibleLawyerName}</p>` : ''}
+                                ${event.time ? `<p style="font-size: 14px; color: var(--gray-300); margin: 0 0 4px 0;"><strong>Hora:</strong> ${event.time}</p>` : ''}
+                                ${event.location ? `<p style="font-size: 14px; color: var(--gray-300); margin: 0 0 4px 0;"><strong>Local:</strong> ${event.location}</p>` : ''}
+                                ${event.notes ? `<p style="font-size: 14px; color: var(--gray-300); margin: 8px 0 0 0;"><strong>Observações:</strong> ${event.notes}</p>` : ''}
+                            </div>
+                            <div style="display: flex; gap: 8px;">
+                                <button onclick="editAudience('${event.id}')" style="padding: 8px 12px; background: rgba(59, 130, 246, 0.2); color: var(--light); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px; cursor: pointer; font-size: 12px;">
+                                    ✏️ Editar
+                                </button>
+                                <button onclick="deleteAudience('${event.id}')" style="padding: 8px 12px; background: rgba(239, 68, 68, 0.2); color: var(--light); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; cursor: pointer; font-size: 12px;">
+                                    🗑️ Excluir
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            eventsHTML += `
+                        </div>
+                        <div style="margin-top: 24px; text-align: center;">
+                            <button onclick="openNewAudienceModal(); closeDayEventsModal();" style="padding: 12px 24px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--dark); border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                                ➕ Nova Audiência neste dia
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', eventsHTML);
+        }
+        
+        // Fechar modal de eventos do dia
+        function closeDayEventsModal() {
+            const modal = document.getElementById('dayEventsModal');
+            if (modal) modal.remove();
+        }
+        
+        // Mostrar detalhes da audiência
+        function showAudienceDetails(eventId) {
+            const event = calendarEvents.find(e => e.id === eventId);
+            if (!event) return;
+            
+            openDayEvents(new Date(event.date).getDate(), new Date(event.date).getMonth(), new Date(event.date).getFullYear());
+        }
+        
+        // Editar audiência
+        function editAudience(eventId) {
+            const event = calendarEvents.find(e => e.id === eventId);
+            if (!event) return;
+            
+            const process = processesDatabase.getProcessById(event.processId);
+            if (!process) return;
+            
+            alert('Funcionalidade de edição será implementada em breve. Por enquanto, você pode excluir e criar uma nova.');
+            // TODO: Implementar edição completa
+        }
+        
+        // Excluir audiência
+        function deleteAudience(eventId) {
+            if (!confirm('Tem certeza que deseja excluir esta audiência?')) return;
+            
+            const event = calendarEvents.find(e => e.id === eventId);
+            if (!event) return;
+            
+            const process = processesDatabase.getProcessById(event.processId);
+            if (!process) return;
+            
+            // Remover evento do processo
+            if (process.events) {
+                process.events = process.events.filter(e => 
+                    !(e.date === event.date && e.time === event.time && e.description === event.description)
+                );
+            }
+            
+            // Recarregar calendário
+            loadCalendar();
+            closeDayEventsModal();
+            
+            alert('Audiência excluída com sucesso!');
+        }
+        
+        // Carregar relatórios
+        function loadReports() {
+            const user = checkSession();
+            if (!user) return;
+            
+            const allProcesses = processesDatabase.getAllProcesses();
+            const userProcesses = allProcesses.filter(p => p.assignedLawyer === user.id || user.type === 'admin');
+            
+            // Calcular estatísticas
+            const totalProcesses = userProcesses.length;
+            const inProgress = userProcesses.filter(p => p.status === 'em_andamento').length;
+            const completed = userProcesses.filter(p => p.status === 'concluido').length;
+            
+            const processTypes = {};
+            userProcesses.forEach(p => {
+                processTypes[p.type] = (processTypes[p.type] || 0) + 1;
+            });
+            
+            // Criar seção de relatórios se não existir
+            let reportsSection = document.getElementById('section-reports');
+            if (!reportsSection) {
+                const mainContent = document.querySelector('.main-content');
+                reportsSection = document.createElement('section');
+                reportsSection.id = 'section-reports';
+                reportsSection.className = 'section-content fade-in-up';
+                mainContent.appendChild(reportsSection);
+            }
+            
+            reportsSection.innerHTML = `
+                <div style="margin-bottom: 32px;">
+                    <h2 style="font-size: 36px; font-weight: 800; color: var(--light); margin: 0 0 8px 0;">Relatórios</h2>
+                    <p style="font-size: 18px; color: var(--gray-300); margin: 0;">Visualize relatórios e estatísticas dos seus processos</p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 24px;">
+                    <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 12px; padding: 20px; border: 1px solid rgba(212, 175, 55, 0.3); text-align: center;">
+                        <div style="font-size: 48px; font-weight: 800; color: var(--primary); margin-bottom: 8px;">${totalProcesses}</div>
+                        <div style="font-size: 16px; color: var(--light);">Total de Processos</div>
+                    </div>
+                    <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 12px; padding: 20px; border: 1px solid rgba(212, 175, 55, 0.3); text-align: center;">
+                        <div style="font-size: 48px; font-weight: 800; color: var(--secondary); margin-bottom: 8px;">${inProgress}</div>
+                        <div style="font-size: 16px; color: var(--light);">Processos em Andamento</div>
+                    </div>
+                    <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 12px; padding: 20px; border: 1px solid rgba(212, 175, 55, 0.3); text-align: center;">
+                        <div style="font-size: 48px; font-weight: 800; color: #10b981; margin-bottom: 8px;">${completed}</div>
+                        <div style="font-size: 16px; color: var(--light);">Processos Concluídos</div>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(20px); border-radius: 12px; padding: 24px; border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 8px 32px rgba(212, 175, 55, 0.1);">
+                    <h3 style="font-size: 20px; font-weight: 700; color: var(--light); margin: 0 0 16px 0;">Processos por Tipo</h3>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        ${Object.entries(processTypes).map(([type, count]) => {
+                            const percentage = totalProcesses > 0 ? Math.round((count / totalProcesses) * 100) : 0;
+                            return `
+                                <div>
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                                        <span style="font-size: 14px; color: var(--light); font-weight: 600; text-transform: capitalize;">${type}</span>
+                                        <span style="font-size: 14px; color: var(--primary); font-weight: 600;">${count} (${percentage}%)</span>
+                                    </div>
+                                    <div style="height: 8px; background: rgba(212, 175, 55, 0.1); border-radius: 4px; overflow: hidden;">
+                                        <div style="height: 100%; width: ${percentage}%; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 4px;"></div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        
+        function formatDate(date) {
+            return new Date(date).toLocaleDateString('pt-BR');
+        }
+        
+        function logout() {
+            if (confirm('Tem certeza que deseja sair?')) {
+                // Limpar ambos localStorage e sessionStorage
+                localStorage.clear();
+                sessionStorage.clear();
+                window.location.href = './login.html';
+            }
+        }
+
+        // Mostrar jornada do processo (copiado do dashboard-cliente.html)
+        function showProcessJourney(processId) {
+            const modal = document.getElementById('processModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+
+            // Encontrar o processo pelo ID
+            const process = processesData.find(p => p.id === processId);
+            if (!process) return;
+
+            modalTitle.textContent = `Jornada do Processo - ${process.title}`;
+            
+            // Definir jornadas específicas por tipo de processo (mesmo do cliente)
+            const journeys = {
+                trabalhista: [
+                    { 
+                        phase: 'Petição Inicial', 
+                        completed: process.progress >= 10, 
+                        description: 'Documento que inicia o processo trabalhista',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Citação', 
+                        completed: process.progress >= 25, 
+                        description: 'Notificação do empregador sobre o processo',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Contestação', 
+                        completed: process.progress >= 40, 
+                        description: 'Resposta da empresa ao processo',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Audiência', 
+                        completed: process.progress >= 70, 
+                        description: 'Audiência de conciliação e instrução',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Perícia', 
+                        completed: process.progress >= 85, 
+                        description: 'Avaliação técnica quando necessário',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Sentença', 
+                        completed: process.progress >= 100, 
+                        description: 'Decisão final do juiz',
+                        videoId: 'dQw4w9WgXcQ'
+                    }
+                ],
+                civil: [
+                    { 
+                        phase: 'Petição Inicial', 
+                        completed: process.progress >= 15, 
+                        description: 'Documento que inicia o processo civil',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Citação', 
+                        completed: process.progress >= 30, 
+                        description: 'Notificação da parte contrária',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Contestação', 
+                        completed: process.progress >= 45, 
+                        description: 'Resposta da parte contrária',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Provas', 
+                        completed: process.progress >= 65, 
+                        description: 'Fase de produção de provas',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Audiência', 
+                        completed: process.progress >= 85, 
+                        description: 'Audiência de instrução e julgamento',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Sentença', 
+                        completed: process.progress >= 100, 
+                        description: 'Decisão final do juiz',
+                        videoId: 'dQw4w9WgXcQ'
+                    }
+                ],
+                penal: [
+                    { 
+                        phase: 'Denúncia', 
+                        completed: process.progress >= 10, 
+                        description: 'Documento que inicia o processo penal',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Citação', 
+                        completed: process.progress >= 25, 
+                        description: 'Notificação do réu',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Defesa', 
+                        completed: process.progress >= 40, 
+                        description: 'Resposta da defesa',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Fase Instrutória', 
+                        completed: process.progress >= 70, 
+                        description: 'Coleta de provas e testemunhos',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Audiência', 
+                        completed: process.progress >= 85, 
+                        description: 'Audiência de instrução e julgamento',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Sentença', 
+                        completed: process.progress >= 100, 
+                        description: 'Decisão final do juiz',
+                        videoId: 'dQw4w9WgXcQ'
+                    }
+                ],
+                familia: [
+                    { 
+                        phase: 'Petição Inicial', 
+                        completed: process.progress >= 15, 
+                        description: 'Documento que inicia o processo de família',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Citação', 
+                        completed: process.progress >= 30, 
+                        description: 'Notificação da outra parte',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Contestação', 
+                        completed: process.progress >= 45, 
+                        description: 'Resposta da parte contrária',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Audiência de Conciliação', 
+                        completed: process.progress >= 70, 
+                        description: 'Tentativa de acordo entre as partes',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Audiência de Instrução', 
+                        completed: process.progress >= 85, 
+                        description: 'Audiência para coleta de provas',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Sentença', 
+                        completed: process.progress >= 100, 
+                        description: 'Decisão final do juiz',
+                        videoId: 'dQw4w9WgXcQ'
+                    }
+                ],
+                consumidor: [
+                    { 
+                        phase: 'Petição Inicial', 
+                        completed: process.progress >= 10, 
+                        description: 'Documento que inicia o processo do consumidor',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Citação', 
+                        completed: process.progress >= 25, 
+                        description: 'Notificação da empresa',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Contestação', 
+                        completed: process.progress >= 40, 
+                        description: 'Resposta da empresa',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Audiência de Conciliação', 
+                        completed: process.progress >= 70, 
+                        description: 'Tentativa de acordo',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Instrução', 
+                        completed: process.progress >= 85, 
+                        description: 'Fase de produção de provas',
+                        videoId: 'dQw4w9WgXcQ'
+                    },
+                    { 
+                        phase: 'Sentença', 
+                        completed: process.progress >= 100, 
+                        description: 'Decisão final do juiz',
+                        videoId: 'dQw4w9WgXcQ'
+                    }
+                ]
+            };
+
+            const journey = journeys[process.type] || journeys.civil;
+
+            let journeyHTML = `
+                <div style="margin-bottom: 24px; padding: 16px; background: rgba(212, 175, 55, 0.1); border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.2);">
+                    <h3 style="color: var(--light); margin: 0 0 8px 0; font-size: 18px;">Fase Atual: ${process.currentPhase}</h3>
+                    <p style="color: var(--gray-300); margin: 0; font-size: 14px;">Progresso: ${process.progress}% - ${process.status === 'concluido' ? 'Concluído' : 'Em Andamento'} - Cliente: ${process.clientName}</p>
+                </div>
+                <div style="display: grid; gap: 16px;">
+            `;
+            
+            journey.forEach((step, index) => {
+                const isActive = !step.completed && (index === 0 || journey[index - 1].completed);
+                const bgColor = step.completed ? 'rgba(16, 185, 129, 0.1)' : isActive ? 'rgba(212, 175, 55, 0.1)' : 'rgba(107, 114, 128, 0.1)';
+                const iconColor = step.completed ? '#10b981' : isActive ? 'var(--primary)' : 'var(--gray-400)';
+                
+                journeyHTML += `
+                    <div style="padding: 20px; background: ${bgColor}; border-radius: 16px; border: 1px solid ${iconColor}20;">
+                        <div style="display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px;">
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: ${iconColor}; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; flex-shrink: 0;">
+                                ${step.completed ? '✓' : isActive ? '→' : '○'}
+                            </div>
+                            <div style="flex: 1;">
+                                <h4 style="font-weight: 600; color: var(--light); margin: 0 0 8px 0; font-size: 16px;">${step.phase}</h4>
+                                <p style="font-size: 14px; color: var(--gray-300); margin: 0;">${step.description}</p>
+                            </div>
+                        </div>
+                        <div style="background: rgba(0, 0, 0, 0.3); border-radius: 12px; padding: 12px;">
+                            <h5 style="color: var(--primary); margin: 0 0 8px 0; font-size: 14px;">📹 Explicação em Vídeo:</h5>
+                            <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%; border-radius: 8px; overflow: hidden;">
+                                <iframe 
+                                    src="https://www.youtube.com/embed/${step.videoId}" 
+                                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 8px;"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            journeyHTML += '</div>';
+
+            modalContent.innerHTML = journeyHTML;
+            modal.classList.add('active');
+        }
+
+        // Fechar modal
+        function closeModal() {
+            document.getElementById('processModal').classList.remove('active');
+        }
+
+        // ========== SISTEMA DE PRAZOS E AGENDA ==========
+        
+        // Dados de prazos (global)
+        let deadlinesData = [
+            {
+                id: 1,
+                title: "Petição Inicial - Processo Trabalhista",
+                type: "peticao_inicial",
+                description: "Elaborar petição inicial para processo de rescisão trabalhista",
+                clientName: "Carlos Lima",
+                processNumber: "1001234-56.2025.5.02.0001",
+                responsible: "Gabriela Schiavi",
+                status: "pendente",
+                dueDate: "2025-01-20",
+                priority: "alta",
+                createdAt: "2025-01-15",
+                updatedAt: "2025-01-15",
+                notes: "Cliente aguardando documentos complementares"
+            },
+            {
+                id: 2,
+                title: "Contestação - Processo Civil",
+                type: "contestacao",
+                description: "Apresentar contestação em processo de danos morais",
+                clientName: "Maria Silva",
+                processNumber: "1001235-67.2025.5.02.0001",
+                responsible: "Juliana Medeiros",
+                status: "em_andamento",
+                dueDate: "2025-01-18",
+                priority: "media",
+                createdAt: "2025-01-10",
+                updatedAt: "2025-01-16",
+                notes: "Documentos já coletados, elaborando contestação"
+            },
+            {
+                id: 3,
+                title: "Audiência - Processo de Família",
+                type: "audiencia",
+                description: "Audiência de conciliação em processo de divórcio",
+                clientName: "João Santos",
+                processNumber: "1001236-78.2025.5.02.0001",
+                responsible: "Gabriela Schiavi",
+                status: "concluido",
+                dueDate: "2025-01-15",
+                priority: "alta",
+                createdAt: "2025-01-05",
+                updatedAt: "2025-01-15",
+                notes: "Audiência realizada com sucesso, acordo firmado"
+            },
+            {
+                id: 4,
+                title: "Recurso - Processo Penal",
+                type: "recurso",
+                description: "Interpor recurso de apelação em processo penal",
+                clientName: "Ana Costa",
+                processNumber: "1001237-89.2025.5.02.0001",
+                responsible: "Juliana Medeiros",
+                status: "vencido",
+                dueDate: "2025-01-12",
+                priority: "alta",
+                createdAt: "2025-01-01",
+                updatedAt: "2025-01-12",
+                notes: "Prazo vencido - necessário justificar atraso"
+            },
+            {
+                id: 5,
+                title: "Perícia - Processo Trabalhista",
+                type: "pericia",
+                description: "Acompanhar perícia médica em processo trabalhista",
+                clientName: "Pedro Oliveira",
+                processNumber: "1001238-90.2025.5.02.0001",
+                responsible: "Gabriela Schiavi",
+                status: "pendente",
+                dueDate: "2025-01-25",
+                priority: "media",
+                createdAt: "2025-01-18",
+                updatedAt: "2025-01-18",
+                notes: "Aguardando agendamento da perícia"
+            }
+        ];
+
+        // Carregar dados dos prazos
+        function loadDeadlinesData() {
+            loadDeadlinesList();
+            updateDeadlinesStatistics();
+        }
+
+        // Carregar lista de prazos
+        function loadDeadlinesList(filteredDeadlines = null) {
+            const deadlinesList = document.getElementById('deadlinesList');
+            const deadlineResults = document.getElementById('deadlineResults');
+            const deadlines = filteredDeadlines || deadlinesData;
+
+            deadlinesList.innerHTML = '';
+
+            if (deadlines.length === 0) {
+                deadlinesList.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--gray-300);">Nenhum prazo encontrado</div>';
+                deadlineResults.textContent = 'Nenhum prazo encontrado';
+                return;
+            }
+
+            // Ordenar por data de vencimento
+            deadlines.sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate));
+
+            deadlines.forEach(deadline => {
+                const deadlineElement = document.createElement('div');
+                deadlineElement.style.cssText = `
+                    padding: 16px;
+                    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    background: ${getDeadlineBackground(deadline.status)};
+                    border-radius: 8px;
+                    margin-bottom: 8px;
+                `;
+                
+                const statusColor = getDeadlineStatusColor(deadline.status);
+                const priorityColor = getPriorityColor(deadline.priority);
+                const daysUntilDue = getDaysUntilDue(deadline.dueDate);
+                
+                deadlineElement.innerHTML = `
+                    <div style="flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                            <div style="font-weight: 600; color: var(--light); font-size: 14px;">${deadline.title}</div>
+                            <div style="font-size: 10px; padding: 2px 6px; border-radius: 4px; background: ${priorityColor}; color: white;">
+                                ${deadline.priority.toUpperCase()}
+                            </div>
+                        </div>
+                        <div style="font-size: 12px; color: var(--gray-300); margin-bottom: 2px;">${deadline.description}</div>
+                        <div style="font-size: 11px; color: var(--gray-400);">
+                            Cliente: ${deadline.clientName} | Processo: ${deadline.processNumber}
+                        </div>
+                    </div>
+                    <div style="text-align: right; min-width: 120px;">
+                        <div style="font-size: 10px; padding: 2px 6px; border-radius: 4px; background: ${statusColor}; color: white; margin-bottom: 4px;">
+                            ${getStatusText(deadline.status)}
+                        </div>
+                        <div style="font-size: 11px; color: var(--light); font-weight: 500;">
+                            ${formatDate(deadline.dueDate)}
+                        </div>
+                        <div style="font-size: 10px; color: var(--gray-300);">
+                            ${daysUntilDue}
+                        </div>
+                        <div style="font-size: 10px; color: var(--gray-400); margin-top: 2px;">
+                            ${deadline.responsible}
+                        </div>
+                    </div>
+                `;
+
+                deadlineElement.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(4px)';
+                    this.style.boxShadow = '0 4px 12px rgba(212, 175, 55, 0.2)';
+                });
+                
+                deadlineElement.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                    this.style.boxShadow = 'none';
+                });
+
+                deadlineElement.addEventListener('click', () => showDeadlineDetails(deadline));
+
+                deadlinesList.appendChild(deadlineElement);
+            });
+
+            deadlineResults.textContent = `${deadlines.length} prazo${deadlines.length !== 1 ? 's' : ''} encontrado${deadlines.length !== 1 ? 's' : ''}`;
+        }
+
+        // Aplicar filtros de prazos
+        function applyDeadlineFilters() {
+            const status = document.getElementById('filterDeadlineStatus').value;
+            const responsible = document.getElementById('filterDeadlineResponsible').value;
+            const type = document.getElementById('filterDeadlineType').value;
+            const period = document.getElementById('filterDeadlinePeriod').value;
+            
+            let filteredDeadlines = deadlinesData;
+
+            // Filtrar por status
+            if (status) {
+                filteredDeadlines = filteredDeadlines.filter(d => d.status === status);
+            }
+
+            // Filtrar por responsável
+            if (responsible) {
+                filteredDeadlines = filteredDeadlines.filter(d => d.responsible === responsible);
+            }
+
+            // Filtrar por tipo
+            if (type) {
+                filteredDeadlines = filteredDeadlines.filter(d => d.type === type);
+            }
+
+            // Filtrar por período
+            if (period) {
+                const today = new Date();
+                const todayStr = today.toISOString().split('T')[0];
+                
+                switch(period) {
+                    case 'hoje':
+                        filteredDeadlines = filteredDeadlines.filter(d => d.dueDate === todayStr);
+                        break;
+                    case 'semana':
+                        const weekFromNow = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
+                        filteredDeadlines = filteredDeadlines.filter(d => new Date(d.dueDate) <= weekFromNow);
+                        break;
+                    case 'mes':
+                        const monthFromNow = new Date(today.getTime() + 30 * 24 * 60 * 60 * 1000);
+                        filteredDeadlines = filteredDeadlines.filter(d => new Date(d.dueDate) <= monthFromNow);
+                        break;
+                    case 'vencidos':
+                        filteredDeadlines = filteredDeadlines.filter(d => new Date(d.dueDate) < today);
+                        break;
+                }
+            }
+
+            loadDeadlinesList(filteredDeadlines);
+        }
+
+        // Limpar filtros de prazos
+        function clearDeadlineFilters() {
+            document.getElementById('filterDeadlineStatus').value = '';
+            document.getElementById('filterDeadlineResponsible').value = '';
+            document.getElementById('filterDeadlineType').value = '';
+            document.getElementById('filterDeadlinePeriod').value = '';
+            loadDeadlinesList();
+        }
+
+        // Adicionar novo prazo
+        function addNewDeadline() {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            `;
+
+            modal.innerHTML = `
+                <div style="background: rgba(0, 0, 0, 0.95); border-radius: 12px; padding: 24px; max-width: 600px; width: 90%; border: 1px solid rgba(212, 175, 55, 0.3);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="color: var(--light); margin: 0;">Novo Prazo</h3>
+                        <button onclick="this.parentElement.parentElement.parentElement.remove()" style="background: none; border: none; color: var(--gray-300); font-size: 24px; cursor: pointer;">&times;</button>
+                    </div>
+                    
+                    <form onsubmit="createNewDeadline(event)">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+                            <div>
+                                <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Título *</label>
+                                <input type="text" id="newDeadlineTitle" required style="width: 100%; padding: 10px 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 14px; outline: none;">
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Tipo *</label>
+                                <select id="newDeadlineType" required style="width: 100%; padding: 10px 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 14px; outline: none;">
+                                    <option value="">Selecione o tipo</option>
+                                    <option value="peticao_inicial">Petição Inicial</option>
+                                    <option value="contestacao">Contestação</option>
+                                    <option value="audiencia">Audiência</option>
+                                    <option value="pericia">Perícia</option>
+                                    <option value="recurso">Recurso</option>
+                                    <option value="sentenca">Sentença</option>
+                                    <option value="execucao">Execução</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 16px;">
+                            <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Descrição *</label>
+                            <textarea id="newDeadlineDescription" required rows="3" style="width: 100%; padding: 10px 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 14px; outline: none; resize: vertical;"></textarea>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+                            <div>
+                                <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Cliente *</label>
+                                <input type="text" id="newDeadlineClient" required style="width: 100%; padding: 10px 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 14px; outline: none;">
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Número do Processo</label>
+                                <input type="text" id="newDeadlineProcess" style="width: 100%; padding: 10px 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 14px; outline: none;">
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+                            <div>
+                                <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Responsável *</label>
+                                <select id="newDeadlineResponsible" required style="width: 100%; padding: 10px 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 14px; outline: none;">
+                                    <option value="">Selecione</option>
+                                    <option value="Gabriela Schiavi">Gabriela Schiavi</option>
+                                    <option value="Juliana Medeiros">Juliana Medeiros</option>
+                                    <option value="Breno Lima">Breno Lima</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Data de Vencimento *</label>
+                                <input type="date" id="newDeadlineDueDate" required style="width: 100%; padding: 10px 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 14px; outline: none;">
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Prioridade *</label>
+                                <select id="newDeadlinePriority" required style="width: 100%; padding: 10px 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 14px; outline: none;">
+                                    <option value="">Selecione</option>
+                                    <option value="baixa">Baixa</option>
+                                    <option value="media">Média</option>
+                                    <option value="alta">Alta</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 16px;">
+                            <label style="display: block; font-size: 12px; color: var(--primary); margin-bottom: 4px; font-weight: 600;">Observações</label>
+                            <textarea id="newDeadlineNotes" rows="2" style="width: 100%; padding: 10px 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px; color: var(--light); font-size: 14px; outline: none; resize: vertical;"></textarea>
+                        </div>
+                        
+                        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                            <button type="button" onclick="this.parentElement.parentElement.parentElement.parentElement.remove()" style="padding: 8px 16px; background: rgba(107, 114, 128, 0.2); color: var(--light); border: 1px solid rgba(107, 114, 128, 0.3); border-radius: 8px; cursor: pointer;">
+                                Cancelar
+                            </button>
+                            <button type="submit" style="padding: 8px 16px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--dark); border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                                Criar Prazo
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+        }
+
+        // Criar novo prazo
+        function createNewDeadline(event) {
+            event.preventDefault();
+            
+            const newDeadline = {
+                id: deadlinesData.length + 1,
+                title: document.getElementById('newDeadlineTitle').value,
+                type: document.getElementById('newDeadlineType').value,
+                description: document.getElementById('newDeadlineDescription').value,
+                clientName: document.getElementById('newDeadlineClient').value,
+                processNumber: document.getElementById('newDeadlineProcess').value || 'Não informado',
+                responsible: document.getElementById('newDeadlineResponsible').value,
+                status: 'pendente',
+                dueDate: document.getElementById('newDeadlineDueDate').value,
+                priority: document.getElementById('newDeadlinePriority').value,
+                createdAt: new Date().toISOString().split('T')[0],
+                updatedAt: new Date().toISOString().split('T')[0],
+                notes: document.getElementById('newDeadlineNotes').value || ''
+            };
+
+            deadlinesData.push(newDeadline);
+            
+            // Fechar modal
+            event.target.parentElement.parentElement.parentElement.remove();
+            
+            // Recarregar dados
+            loadDeadlinesData();
+            
+            alert('Prazo criado com sucesso!');
+        }
+
+        // Mostrar detalhes do prazo
+        function showDeadlineDetails(deadline) {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            `;
+
+            const statusColor = getDeadlineStatusColor(deadline.status);
+            const priorityColor = getPriorityColor(deadline.priority);
+
+            modal.innerHTML = `
+                <div style="background: rgba(0, 0, 0, 0.95); border-radius: 12px; padding: 24px; max-width: 600px; width: 90%; border: 1px solid rgba(212, 175, 55, 0.3);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="color: var(--light); margin: 0;">Detalhes do Prazo</h3>
+                        <button onclick="this.parentElement.parentElement.parentElement.remove()" style="background: none; border: none; color: var(--gray-300); font-size: 24px; cursor: pointer;">&times;</button>
+                    </div>
+                    
+                    <div style="margin-bottom: 16px;">
+                        <label style="color: var(--primary); font-size: 12px; font-weight: 600;">Título</label>
+                        <div style="color: var(--light); font-size: 16px; font-weight: 500; margin-top: 4px;">${deadline.title}</div>
+                    </div>
+                    
+                    <div style="margin-bottom: 16px;">
+                        <label style="color: var(--primary); font-size: 12px; font-weight: 600;">Descrição</label>
+                        <div style="color: var(--light); font-size: 16px; font-weight: 500; margin-top: 4px;">${deadline.description}</div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                        <div>
+                            <label style="color: var(--primary); font-size: 12px; font-weight: 600;">Cliente</label>
+                            <div style="color: var(--light); font-size: 16px; font-weight: 500; margin-top: 4px;">${deadline.clientName}</div>
+                        </div>
+                        <div>
+                            <label style="color: var(--primary); font-size: 12px; font-weight: 600;">Processo</label>
+                            <div style="color: var(--light); font-size: 16px; font-weight: 500; margin-top: 4px;">${deadline.processNumber}</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                        <div>
+                            <label style="color: var(--primary); font-size: 12px; font-weight: 600;">Status</label>
+                            <div style="font-size: 10px; padding: 4px 8px; border-radius: 4px; background: ${statusColor}; color: white; margin-top: 4px; display: inline-block;">
+                                ${getStatusText(deadline.status)}
+                            </div>
+                        </div>
+                        <div>
+                            <label style="color: var(--primary); font-size: 12px; font-weight: 600;">Prioridade</label>
+                            <div style="font-size: 10px; padding: 4px 8px; border-radius: 4px; background: ${priorityColor}; color: white; margin-top: 4px; display: inline-block;">
+                                ${deadline.priority.toUpperCase()}
+                            </div>
+                        </div>
+                        <div>
+                            <label style="color: var(--primary); font-size: 12px; font-weight: 600;">Responsável</label>
+                            <div style="color: var(--light); font-size: 16px; font-weight: 500; margin-top: 4px;">${deadline.responsible}</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                        <div>
+                            <label style="color: var(--primary); font-size: 12px; font-weight: 600;">Data de Vencimento</label>
+                            <div style="color: var(--light); font-size: 16px; font-weight: 500; margin-top: 4px;">${formatDate(deadline.dueDate)}</div>
+                        </div>
+                        <div>
+                            <label style="color: var(--primary); font-size: 12px; font-weight: 600;">Dias Restantes</label>
+                            <div style="color: var(--light); font-size: 16px; font-weight: 500; margin-top: 4px;">${getDaysUntilDue(deadline.dueDate)}</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 16px;">
+                        <label style="color: var(--primary); font-size: 12px; font-weight: 600;">Observações</label>
+                        <div style="color: var(--light); font-size: 16px; font-weight: 500; margin-top: 4px;">${deadline.notes || 'Nenhuma observação'}</div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                        <button onclick="changeDeadlineStatus(${deadline.id}, 'em_andamento')" style="padding: 8px 16px; background: rgba(59, 130, 246, 0.2); color: var(--light); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px; cursor: pointer;">
+                            Em Andamento
+                        </button>
+                        <button onclick="changeDeadlineStatus(${deadline.id}, 'concluido')" style="padding: 8px 16px; background: rgba(34, 197, 94, 0.2); color: var(--light); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 8px; cursor: pointer;">
+                            Concluir
+                        </button>
+                        <button onclick="this.parentElement.parentElement.parentElement.remove()" style="padding: 8px 16px; background: rgba(107, 114, 128, 0.2); color: var(--light); border: 1px solid rgba(107, 114, 128, 0.3); border-radius: 8px; cursor: pointer;">
+                            Fechar
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+        }
+
+        // Alterar status do prazo
+        function changeDeadlineStatus(deadlineId, newStatus) {
+            const deadline = deadlinesData.find(d => d.id === deadlineId);
+            if (deadline) {
+                deadline.status = newStatus;
+                deadline.updatedAt = new Date().toISOString().split('T')[0];
+                loadDeadlinesData();
+                
+                // Fechar modal
+                document.querySelector('[style*="position: fixed"]').remove();
+                
+                alert(`Status alterado para: ${getStatusText(newStatus)}`);
+            }
+        }
+
+        // Atualizar estatísticas dos prazos
+        function updateDeadlinesStatistics() {
+            const today = new Date().toISOString().split('T')[0];
+            
+            const overdueDeadlines = deadlinesData.filter(d => new Date(d.dueDate) < new Date(today) && d.status !== 'concluido').length;
+            const todayDeadlines = deadlinesData.filter(d => d.dueDate === today && d.status !== 'concluido').length;
+            const pendingDeadlines = deadlinesData.filter(d => d.status === 'pendente').length;
+            const completedDeadlines = deadlinesData.filter(d => d.status === 'concluido').length;
+
+            document.getElementById('overdueDeadlines').textContent = overdueDeadlines;
+            document.getElementById('todayDeadlines').textContent = todayDeadlines;
+            document.getElementById('pendingDeadlines').textContent = pendingDeadlines;
+            document.getElementById('completedDeadlines').textContent = completedDeadlines;
+        }
+
+        // Funções auxiliares para prazos
+        function getDeadlineStatusColor(status) {
+            switch(status) {
+                case 'pendente': return 'rgba(59, 130, 246, 0.8)';
+                case 'em_andamento': return 'rgba(245, 158, 11, 0.8)';
+                case 'concluido': return 'rgba(34, 197, 94, 0.8)';
+                case 'vencido': return 'rgba(239, 68, 68, 0.8)';
+                case 'cancelado': return 'rgba(107, 114, 128, 0.8)';
+                default: return 'rgba(107, 114, 128, 0.8)';
+            }
+        }
+
+        function getDeadlineBackground(status) {
+            switch(status) {
+                case 'pendente': return 'rgba(59, 130, 246, 0.05)';
+                case 'em_andamento': return 'rgba(245, 158, 11, 0.05)';
+                case 'concluido': return 'rgba(34, 197, 94, 0.05)';
+                case 'vencido': return 'rgba(239, 68, 68, 0.05)';
+                case 'cancelado': return 'rgba(107, 114, 128, 0.05)';
+                default: return 'rgba(0, 0, 0, 0.1)';
+            }
+        }
+
+        function getPriorityColor(priority) {
+            switch(priority) {
+                case 'baixa': return 'rgba(34, 197, 94, 0.8)';
+                case 'media': return 'rgba(245, 158, 11, 0.8)';
+                case 'alta': return 'rgba(239, 68, 68, 0.8)';
+                default: return 'rgba(107, 114, 128, 0.8)';
+            }
+        }
+
+        function getStatusText(status) {
+            switch(status) {
+                case 'pendente': return 'Pendente';
+                case 'em_andamento': return 'Em Andamento';
+                case 'concluido': return 'Concluído';
+                case 'vencido': return 'Vencido';
+                case 'cancelado': return 'Cancelado';
+                default: return status;
+            }
+        }
+
+        function getDaysUntilDue(dueDate) {
+            const today = new Date();
+            const due = new Date(dueDate);
+            const diffTime = due - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays < 0) {
+                return `${Math.abs(diffDays)} dias atrasado`;
+            } else if (diffDays === 0) {
+                return 'Vence hoje';
+            } else if (diffDays === 1) {
+                return 'Vence amanhã';
+            } else {
+                return `${diffDays} dias restantes`;
+            }
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = checkSession();
+            if (!user) return;
+
+            loadUserData();
+            loadProcesses();
+            
+            // Fechar modal ao clicar fora
+            document.getElementById('processModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+            
+            // Fechar menu ao clicar fora
+            document.addEventListener('click', function(e) {
+                const menu = document.getElementById('floatingMenu');
+                const fab = document.querySelector('.fab');
+                
+                if (menu && fab && menu.classList.contains('active')) {
+                    if (!menu.contains(e.target) && !fab.contains(e.target)) {
+                        menu.classList.remove('active');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

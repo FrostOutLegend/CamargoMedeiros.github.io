@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Medeiros Camargo Advogadas Associadas</title>
+    <meta name="description" content="Entre em contato com Medeiros Camargo Advogadas Associadas. Estamos prontos para atendê-lo com excelência.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./brand.css">
+    <link rel="icon" type="image/svg+xml" href="./src/assets/logo-mc.svg">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .gradient-pink { background: linear-gradient(135deg, #C8A34D, #E9D8A6); }
+        .gradient-blue { background: linear-gradient(135deg, #0f0f0f, #1a1a1a); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #C8A34D;
+        }
+        .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            min-height: 120px;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+        .form-textarea:focus {
+            outline: none;
+            border-color: #C8A34D;
+        }
+    </style>
+</head>
+    <body class="bg-white">
+    <script>
+      (function(){
+        document.addEventListener('DOMContentLoaded', function(){
+          var brand = document.querySelector('nav .flex.items-center.space-x-3');
+          if (brand) {
+            brand.innerHTML = '<img src="./src/assets/logo-mc.svg" alt="Logo Medeiros Camargo" class="w-10 h-10 md:w-12 md:h-12" />\
+              <div class="hidden sm:block leading-tight">\
+                <div class="text-lg md:text-xl font-black text-gray-900">MEDEIROS CAMARGO<\/div>\
+                <div class="text-[10px] md:text-xs font-semibold text-pink-600 tracking-wide">ADVOGADAS ASSOCIADAS<\/div>\
+              <\/div>';
+          }
+        });
+      })();
+    </script>
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md shadow-lg border-b border-pink-100">
+        <div class="container">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 md:w-12 md:h-12 gradient-pink rounded-lg flex items-center justify-center">
+                        <span class="text-white text-lg md:text-2xl font-bold">⚖️</span>
+                    </div>
+                    <div class="hidden sm:block">
+                        <div class="text-lg md:text-xl font-black text-white">MEDEIROS CAMARGO</div>
+                        <div class="text-xs font-semibold text-pink-600">ADVOGADAS ASSOCIADAS</div>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="font-semibold text-white hover:text-pink-600 transition-colors">INÍCIO</a>
+                    <a href="sobre.html" class="font-semibold text-white hover:text-pink-600 transition-colors">SOBRE</a>
+                    <a href="servicos.html" class="font-semibold text-white hover:text-pink-600 transition-colors">SERVIÇOS</a>
+                    <a href="contato.html" class="font-semibold text-pink-600 hover:text-pink-700 transition-colors">CONTATO</a>
+                    <a href="./login.html" class="font-semibold text-white hover:text-pink-600 transition-colors">ENTRAR</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-br from-neutral-900 to-black">
+        <div class="container text-center">
+            <h1 class="text-3xl md:text-5xl lg:text-6xl font-black mb-6 tracking-tight text-white">
+                ENTRE EM CONTATO
+            </h1>
+            <p class="text-lg md:text-xl text-pink-600 font-bold mb-8 max-w-3xl mx-auto leading-relaxed">
+                Estamos prontos para atendê-lo com excelência e dedicação
+            </p>
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section class="py-16 bg-white">
+        <div class="container">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Informações de Contato -->
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-black mb-8 text-gray-900">
+                        INFORMAÇÕES DE CONTATO
+                    </h2>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 gradient-pink rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white text-xl">📞</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-900 mb-1">Telefone</h3>
+                                <p class="text-gray-700">(11) 99116-3529</p>
+                                <p class="text-sm text-gray-500">Segunda a Sexta, 8h às 18h</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 gradient-pink rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white text-xl">📧</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-900 mb-1">E-mail</h3>
+                                <p class="text-gray-700">contato@medeiroscamargo.com.br</p>
+                                <p class="text-sm text-gray-500">Resposta em até 24h</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 gradient-pink rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white text-xl">📍</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-900 mb-1">Localização</h3>
+                                <p class="text-gray-700">São Paulo - SP</p>
+                                <p class="text-sm text-gray-500">Atendimento presencial mediante agendamento</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 gradient-pink rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-white text-xl">⏰</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-900 mb-1">Horário de Funcionamento</h3>
+                                <p class="text-gray-700">Segunda a Sexta: 8h às 18h</p>
+                                <p class="text-gray-700">Sábado: 8h às 12h</p>
+                                <p class="text-sm text-gray-500">Emergências: 24h via WhatsApp</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Redes Sociais -->
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">SIGA-NOS</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 gradient-pink rounded-full flex items-center justify-center hover:opacity-80 transition-opacity">
+                                <span class="text-white text-lg">f</span>
+                            </a>
+                            <a href="#" class="w-10 h-10 gradient-pink rounded-full flex items-center justify-center hover:opacity-80 transition-opacity">
+                                <span class="text-white text-lg">in</span>
+                            </a>
+                            <a href="#" class="w-10 h-10 gradient-pink rounded-full flex items-center justify-center hover:opacity-80 transition-opacity">
+                                <span class="text-white text-lg">@</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário de Contato -->
+                <div class="bg-gray-50 p-8 rounded-3xl">
+                    <h2 class="text-2xl md:text-3xl font-black mb-6 text-gray-900">
+                        ENVIE SUA MENSAGEM
+                    </h2>
+                    
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="nome" class="block text-sm font-medium text-gray-700 mb-2">Nome Completo *</label>
+                                <input type="text" id="nome" name="nome" required class="form-input" placeholder="Seu nome completo">
+                            </div>
+                            <div>
+                                <label for="telefone" class="block text-sm font-medium text-gray-700 mb-2">Telefone *</label>
+                                <input type="tel" id="telefone" name="telefone" required class="form-input" placeholder="(11) 99999-9999">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">E-mail *</label>
+                            <input type="email" id="email" name="email" required class="form-input" placeholder="seu@email.com">
+                        </div>
+
+                        <div>
+                            <label for="assunto" class="block text-sm font-medium text-gray-700 mb-2">Assunto *</label>
+                            <select id="assunto" name="assunto" required class="form-input">
+                                <option value="">Selecione o assunto</option>
+                                <option value="direito-trabalho">Direito do Trabalho</option>
+                                <option value="direito-civil">Direito Civil</option>
+                                <option value="direito-previdenciario">Direito Previdenciário</option>
+                                <option value="consulta">Consulta Inicial</option>
+                                <option value="outros">Outros</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="mensagem" class="block text-sm font-medium text-gray-700 mb-2">Mensagem *</label>
+                            <textarea id="mensagem" name="mensagem" required class="form-textarea" placeholder="Descreva brevemente seu caso ou dúvida..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full gradient-pink hover:opacity-90 text-white font-bold py-4 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg text-lg">
+                            ENVIAR MENSAGEM
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gradient-to-br from-neutral-900 to-black">
+        <div class="container text-center">
+            <h2 class="text-2xl md:text-3xl font-black mb-6 text-gray-900">
+                ATENDIMENTO URGENTE?
+            </h2>
+            <p class="text-lg text-gray-700 mb-8 max-w-2xl mx-auto">
+                Para casos urgentes, entre em contato conosco diretamente pelo WhatsApp
+            </p>
+            <a href="https://wa.me/5511991163529" target="_blank" class="inline-flex items-center space-x-3 bg-green-500 hover:bg-green-600 text-white font-bold px-8 py-4 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg text-lg">
+                <span>💬</span>
+                <span>FALAR NO WHATSAPP</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-br from-black via-neutral-900 to-black text-white py-16">
+        <div class="container">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="flex flex-col">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 gradient-pink rounded-lg flex items-center justify-center">
+                            <span class="text-white text-2xl font-bold">⚖️</span>
+                        </div>
+                        <div>
+                            <div class="text-xl font-black">MEDEIROS CAMARGO</div>
+                            <div class="text-sm font-semibold text-pink-300">ADVOGADAS ASSOCIADAS</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        Advocacia especializada em direito trabalhista com foco em atendimento humanizado e ética profissional.
+                    </p>
+                </div>
+                <div class="flex flex-col">
+                    <h4 class="font-black text-lg mb-4 text-pink-300">NAVEGAÇÃO</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="index.html" class="hover:text-pink-300 transition-colors">Início</a></li>
+                        <li><a href="sobre.html" class="hover:text-pink-300 transition-colors">Sobre</a></li>
+                        <li><a href="servicos.html" class="hover:text-pink-300 transition-colors">Serviços</a></li>
+                        <li><a href="contato.html" class="hover:text-pink-300 transition-colors">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="flex flex-col">
+                    <h4 class="font-black text-lg mb-4 text-pink-300">CONTATO</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center space-x-2">
+                            <span class="text-pink-300">📞</span>
+                            <span>(11) 99116-3529</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <span class="text-pink-300 mt-1">📧</span>
+                            <span class="break-all">contato@medeiroscamargo.com.br</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-pink-300">📍</span>
+                            <span>São Paulo - SP</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="flex flex-col">
+                    <h4 class="font-black text-lg mb-4 text-pink-300">INFORMAÇÕES</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center space-x-2">
+                            <span class="text-pink-300">⚖️</span>
+                            <span>OAB/SP 521.878</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-pink-300">🎓</span>
+                            <span>Especialistas em Direito do Trabalho</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-12 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="text-center md:text-left mb-4 md:mb-0">
+                        <p class="text-gray-400">
+                            &copy; 2025 Medeiros Camargo Advogadas Associadas – Todos os direitos reservados.
+                        </p>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="https://wa.me/5511991163529" target="_blank" class="bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-3 rounded-full transition-all duration-300 transform hover:scale-105">
+                            WHATSAPP
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
+

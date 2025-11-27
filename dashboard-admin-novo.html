@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Medeiros Camargo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./brand.css">
+    <link rel="icon" type="image/svg+xml" href="./assets/logo-mc.svg">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --primary-gold-light: #F4E4BC;
+            --primary-gold-dark: #B8941F;
+            --accent-rose: #E91E63;
+            --accent-rose-light: #F8BBD9;
+            --neutral-dark: #1a1a1a;
+            --neutral-gray: #6b7280;
+            --neutral-light: #f8fafc;
+        }
+        
+        .gradient-primary { 
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-rose)) !important; 
+        }
+        .gradient-gold { 
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-gold-light)) !important; 
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .text-pink-600 { color: var(--primary-gold) !important; }
+        .hover\:text-pink-600:hover { color: var(--primary-gold) !important; }
+        .bg-pink-600 { background-color: var(--primary-gold) !important; }
+        .hover\:bg-pink-700:hover { background-color: var(--primary-gold-dark) !important; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <img src="./assets/logo-mc.svg" alt="Logo Medeiros Camargo" class="w-10 h-10" />
+                    <div>
+                        <div class="text-lg font-black text-gray-900">MEDEIROS CAMARGO</div>
+                        <div class="text-xs font-semibold text-pink-600">ADVOGADAS ASSOCIADAS</div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-600" id="user-welcome">Bem-vindo, Admin</span>
+                    <a href="index.html" class="text-gray-600 hover:text-pink-600 font-medium">Sair</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menu Lateral -->
+    <div class="fixed left-0 top-16 w-64 h-[calc(100vh-4rem)] bg-gray-900 text-white z-40 overflow-y-auto">
+        <div class="p-3">
+            <nav class="space-y-1">
+                <a href="#" onclick="showSection('dashboard')" class="flex items-center px-3 py-2 text-sm text-gray-300 rounded-lg hover:bg-gray-800 hover:text-white transition-colors sidebar-link active" data-section="dashboard">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v2H8V5z"></path>
+                    </svg>
+                    Dashboard
+                </a>
+                
+                <a href="#" onclick="showSection('processes')" class="flex items-center px-3 py-2 text-sm text-gray-300 rounded-lg hover:bg-gray-800 hover:text-white transition-colors sidebar-link" data-section="processes">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    Processos
+                </a>
+                
+                <a href="#" onclick="showSection('users')" class="flex items-center px-3 py-2 text-sm text-gray-300 rounded-lg hover:bg-gray-800 hover:text-white transition-colors sidebar-link" data-section="users">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                    </svg>
+                    Usuários
+                </a>
+                
+                <a href="#" onclick="showSection('reports')" class="flex items-center px-3 py-2 text-sm text-gray-300 rounded-lg hover:bg-gray-800 hover:text-white transition-colors sidebar-link" data-section="reports">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    Relatórios
+                </a>
+                
+                <a href="#" onclick="showSection('settings')" class="flex items-center px-3 py-2 text-sm text-gray-300 rounded-lg hover:bg-gray-800 hover:text-white transition-colors sidebar-link" data-section="settings">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756  harmony-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    Configurações
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div class="ml-64 h-[calc(100vh-4rem)] overflow-y-auto bg-gray-50">
+        <!-- Dashboard Principal -->
+        <div id="section-dashboard" class="section-content p-4">
+            <div class="mb-4">
+                <h1 class="text-2xl font-bold text-gray-900 mb-1">Dashboard Administrativo</h1>
+                <p class="text-sm text-gray-600">Visão geral do sistema e administração</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+                <div class="bg-white rounded-lg shadow-sm p-3">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-blue-100 rounded-lg">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-xs font-medium text-gray-600">Total de Processos</p>
+                            <p class="text-xl font-bold text-gray-900">47</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-sm p-3">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-green-100 rounded-lg">
+                            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-xs font-medium text-gray-600">Usuários Ativos</p>
+                            <p class="text-xl font-bold text-gray-900">23</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-sm p-3">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-purple-100 rounded-lg">
+                            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-xs font-medium text-gray-600">Receita Mensal</p>
+                            <p class="text-xl font-bold text-gray-900">R$ 45.2K</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-sm p-3">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-red-100 rounded-lg">
+                            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-xs font-medium text-gray-600">Alertas</p>
+                            <p class="text-xl font-bold text-gray-900">3</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Principal -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                <!-- Alertas do Sistema -->
+                <div class="bg-white rounded-lg shadow-sm p-3">
+                    <h3 class="text-base font-semibold text-gray-900 mb-2">Alertas do Sistema</h3>
+                    <div class="space-y-2">
+                        <div class="p-2 bg-red-50 rounded-lg border-l-4 border-red-400">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="text-sm font-medium text-gray-900">Backup Pendente</h4>
+                                    <p class="text-xs text-gray-600">Último backup há 3 dias</p>
+                                    <p class="text-xs text-red-600">Urgente</p>
+                                </div>
+                                <span class="text-red-600 text-xs">⚠️</span>
+                            </div>
+                        </div>
+                        <div class="p-2 bg-yellow-50 rounded-lg border-l-4 border-yellow-400">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="text-sm font-medium text-gray-900">Espaço em Disco</h4>
+                                    <p class="text-xs text-gray-600">85% do disco utilizado</p>
+                                    <p class="text-xs text-yellow-600">Atenção</p>
+                                </div>
+                                <span class="text-yellow-600 text-xs">💾</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Usuários Online -->
+                <div class="bg-white rounded-lg shadow-sm p-3">
+                    <h3 class="text-base font-semibold text-gray-900 mb-2">Usuários Online</h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between p-2 bg-green-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                                <div>
+                                    <h4 class="text-sm font-medium text-gray-900">Gabriela Schiavi</h4>
+                                    <p class="text-xs text-gray-600">Advogada</p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-green-600">Online</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-green-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                                <div>
+                                    <h4 class="text-sm font-medium text-gray-900">Juliana Medeiros</h4>
+                                    <p class="text-xs text-gray-600">Advogada</p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-green-600">Online</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-gray-400 rounded-full mr-2"></div>
+                                <div>
+                                    <h4 class="text-sm font-medium text-gray-900">João Silva</h4>
+                                    <p class="text-xs text-gray-600">Cliente</p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-gray-600">Offline</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Atividades Recentes -->
+                <div class="bg-white rounded-lg shadow-sm p-3">
+                    <h3 class="text-base font-semibold text-gray-900 mb-2">Atividades Recentes</h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center p-2 bg-gray-50 rounded-lg">
+                            <div class="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center mr-2">
+                                <span class="text-blue-600 text-xs">📝</span>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-900">Novo processo criado</h4>
+                                <p class="text-xs text-gray-600">Por Gabriela - há 2 horas</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-2 bg-gray-50 rounded-lg">
+                            <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-2">
+                                <span class="text-green-600 text-xs">👤</span>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-900">Novo cliente cadastrado</h4>
+                                <p class="text-xs text-gray-600">Por Juliana - há 4 horas</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-2 bg-gray-50 rounded-lg">
+                            <div class="w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center mr-2">
+                                <span class="text-purple-600 text-xs">📊</span>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-900">Relatório gerado</h4>
+                                <p class="text-xs text-gray-600">Por Admin - há 6 horas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ações Administrativas -->
+                <div class="bg-white rounded-lg shadow-sm p-3">
+                    <h3 class="text-base font-semibold text-gray-900 mb-2">Ações Administrativas</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button class="p-2 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-colors">
+                            <div class="text-center">
+                                <div class="text-lg mb-1">👥</div>
+                                <div class="text-xs font-medium">Gerenciar Usuários</div>
+                            </div>
+                        </button>
+                        <button class="p-2 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-lg hover:from-green-700 hover:to-green-800 transition-colors">
+                            <div class="text-center">
+                                <div class="text-lg mb-1">📊</div>
+                                <div class="text-xs font-medium">Relatórios</div>
+                            </div>
+                        </button>
+                        <button class="p-2 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 transition-colors">
+                            <div class="text-center">
+                                <div class="text-lg mb-1">⚙️</div>
+                                <div class="text-xs font-medium">Configurações</div>
+                            </div>
+                        </button>
+                        <button class="p-2 bg-gradient-to-r from-red-600 to-red-700 text-white rounded-lg hover:from-red-700 hover:to-red-800 transition-colors">
+                            <div class="text-center">
+                                <div class="text-lg mb-1">💾</div>
+                                <div class="text-xs font-medium">Backup</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Outras seções (ocultas por padrão) -->
+        <div id="section-processes" class="section-content hidden p-4">
+            <div class="mb-4">
+                <h1 class="text-2xl font-bold text-gray-900 mb-1">Processos</h1>
+                <p class="text-sm text-gray-600">Gerencie todos os processos do sistema</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-sm p-3">
+                <p class="text-gray-500">Lista completa de processos será carregada aqui...</p>
+            </div>
+        </div>
+
+        <div id="section-users" class="section-content hidden p-4">
+            <div class="mb-4">
+                <h1 class="text-2xl font-bold text-gray-900 mb-1">Usuários</h1>
+                <p class="text-sm text-gray-600">Gerencie usuários do sistema</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-sm p-3">
+                <p class="text-gray-500">Gestão de usuários será carregada aqui...</p>
+            </div>
+        </div>
+
+        <div id="section-reports" class="section-content hidden p-4">
+            <div class="mb-4">
+                <h1 class="text-2xl font-bold text-gray-900 mb-1">Relatórios</h1>
+                <p class="text-sm text-gray-600">Relatórios e análises do sistema</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-sm p-3">
+                <p class="text-gray-500">Relatórios serão carregados aqui...</p>
+            </div>
+        </div>
+
+        <div id="section-settings" class="section-content hidden p-4">
+            <div class="mb-4">
+                <h1 class="text-2xl font-bold text-gray-900 mb-1">Configurações</h1>
+                <p class="text-sm text-gray-600">Configurações gerais do sistema</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-sm p-3">
+                <p class="text-gray-500">Configurações serão carregadas aqui...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Incluir bancos de dados -->
+    <script src="users-database.js"></script>
+    <script src="processes-database.js"></script>
+
+    <script>
+        // Verificar se o usuário está logado
+        const user = JSON.parse(sessionStorage.getItem('user'));
+        if (!user || user.type !== 'admin') {
+            window.location.href = './login.html';
+        }
+
+        // Atualizar welcome message
+        if (user) {
+            document.getElementById('user-welcome').textContent = `Bem-vindo, ${user.name}`;
+        }
+
+        // Função para trocar seções
+        function showSection(sectionName) {
+            // Esconder todas as seções
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Remover classe active de todos os links
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Mostrar seção selecionada
+            document.getElementById(`section-${sectionName}`).classList.remove('hidden');
+            
+            // Adicionar classe active ao link selecionado
+            document.querySelector(`[data-section="${sectionName}"]`).classList.add('active');
+        }
+
+        // Adicionar estilos para o menu lateral
+        const style = document.createElement('style');
+        style.textContent = `
+            .sidebar-link.active {
+                background-color: #374151;
+                color: #D4AF37;
+                font-weight: 600;
+            }
+            .sidebar-link:hover {
+                background-color: #1f2937;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

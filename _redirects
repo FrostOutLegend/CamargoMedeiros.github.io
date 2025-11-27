@@ -1,0 +1,7 @@
+# Configurações de redirecionamento para Cloudflare Pages
+
+# SPA routing - todas as rotas não encontradas vão para index.html
+/*    /index.html   200
+
+# Redirecionamentos específicos se necessário
+# /old-page    /new-page   301

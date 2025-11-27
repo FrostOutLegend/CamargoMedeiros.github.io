@@ -1,0 +1,31 @@
+name = "mc-api"
+main = "src/index.js"
+compatibility_date = "2025-08-07"
+nodejs_compat = true
+
+# Banco de dados D1
+[[d1_databases]]
+binding = "DB"
+database_name = "medeiros-camargo-db"
+# Preencha com o ID real após criar o D1: `wrangler d1 create medeiros-camargo-db`
+database_id = "REPLACE_WITH_D1_ID"
+
+# Configurações de ambiente
+[env.production]
+name = "mc-api-production"
+
+# Variáveis de ambiente
+[vars]
+NODE_ENV = "production"
+LOG_LEVEL = "info"
+ENABLE_CONSOLE_LOG = "true"
+ENABLE_REMOTE_LOG = "false"
+FROM_EMAIL = "noreply@medeiroscamargo.adv.br"
+FROM_NAME = "Medeiros Camargo Advogadas Associadas"
+EMAILJS_SERVICE_ID = "service_id"
+EMAILJS_TEMPLATE_ID = "template_id"
+EMAILJS_USER_ID = "user_id"
+
+# Configurações de desenvolvimento
+[dev]
+port = 8787

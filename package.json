@@ -1,0 +1,60 @@
+{
+  "name": "medeiros-camargo-advogadas-associadas",
+  "version": "1.0.0",
+  "description": "Landing page profissional do escritório Medeiros Camargo Advogadas Associadas",
+  "scripts": {
+    "dev": "parcel index.html",
+    "dev:front:8080": "parcel index.html --port 8080",
+    "dev:front:8082": "parcel index.html --port 8082 --open",
+    "dev:full:8082": "concurrently \"npm run worker:dev\" \"npm run dev:front:8082\"",
+    "dev:full:8080": "concurrently \"npm run worker:dev\" \"npm run dev:front:8080\"",
+    "build": "parcel build index.html --dist-dir dist",
+    "build:static": "parcel build index.html --dist-dir dist --public-url ./",
+    "watch:dist": "parcel watch index.html --dist-dir dist --public-url ./",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "preview": "parcel serve dist",
+    "preview:8082": "parcel serve dist --port 8082 --open",
+    "live": "live-server dist --port=8082 --open=./index.html",
+    "cf:dev": "npm run build && wrangler pages dev dist",
+    "cf:deploy": "npm run build && wrangler pages deploy dist --project-name medeiros-camargo-site",
+    "worker:dev": "cd worker && npm run dev",
+    "worker:deploy": "cd worker && npm run deploy",
+    "cloudflare:setup": "node scripts/setup-cloudflare.js",
+    "full:deploy": "npm run cloudflare:setup",
+    "dev:full": "concurrently \"npm run worker:dev\" \"npm run dev\""
+  },
+  "keywords": [
+    "advocacia",
+    "trabalhista",
+    "react",
+    "tailwind",
+    "landing-page"
+  ],
+  "author": "Medeiros Camargo Advogadas Associadas",
+  "license": "ISC",
+  "dependencies": {
+    "@emailjs/browser": "^4.4.1",
+    "axios": "^1.6.0",
+    "dotenv": "^17.2.1",
+    "emailjs-com": "^3.2.0",
+    "parcel": "^2.15.4",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-icons": "^5.5.0",
+    "react-router-dom": "^6.20.0"
+  },
+  "devDependencies": {
+    "@parcel/transformer-postcss": "^2.16.0",
+    "@types/node": "^24.2.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^8.2.2",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.11",
+    "terser": "^5.43.1",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2",
+    "wrangler": "^4.28.1"
+  }
+}

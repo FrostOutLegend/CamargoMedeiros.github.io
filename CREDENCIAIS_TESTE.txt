@@ -1,0 +1,82 @@
+===========================================
+CREDENCIAIS DE TESTE - DASHBOARD CLIENTE
+===========================================
+
+Para testar o dashboard-cliente-novo.html, use uma das seguintes credenciais:
+
+┌─────────────────────────────────────────────────────────┐
+│ CLIENTES DISPONÍVEIS                                    │
+├─────────────────────────────────────────────────────────┤
+│                                                          │
+│ 👤 João Silva                                           │
+│    CPF: 444.444.444-44                                  │
+│    Senha: cliente123                                    │
+│    Processos: 2 processos (proc-001, proc-002)         │
+│                                                          │
+│ 👤 Maria Santos                                         │
+│    CPF: 555.555.555-55                                  │
+│    Senha: cliente456                                    │
+│    Processos: 1 processo (proc-003)                     │
+│                                                          │
+│ 👤 Pedro Costa                                          │
+│    CPF: 666.666.666-66                                  │
+│    Senha: cliente789                                    │
+│    Processos: 1 processo (proc-004)                     │
+│                                                          │
+│ 👤 Ana Oliveira                                         │
+│    CPF: 777.777.777-77                                  │
+│    Senha: cliente101                                    │
+│    Processos: 1 processo (proc-005)                     │
+│                                                          │
+│ 👤 Carlos Silva                                         │
+│    CPF: 888.888.888-88                                  │
+│    Senha: cliente202                                    │
+│    Processos: 2 processos (proc-006, proc-007)         │
+│                                                          │
+└─────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────┐
+│ OUTROS USUÁRIOS                                         │
+├─────────────────────────────────────────────────────────┤
+│                                                          │
+│ 👨‍💼 Breno (Admin)                                        │
+│    CPF: 111.111.111-11                                  │
+│    Senha: admin123                                      │
+│    Redireciona para: dashboard-admin.html               │
+│                                                          │
+│ 👩‍⚖️ Gabriela (Advogada)                                  │
+│    CPF: 222.222.222-22                                  │
+│    Senha: gabriela123                                   │
+│    Redireciona para: dashboard-gerente.html            │
+│                                                          │
+│ 👩‍⚖️ Juliana (Advogada)                                    │
+│    CPF: 333.333.333-33                                  │
+│    Senha: juliana123                                    │
+│    Redireciona para: dashboard-gerente.html            │
+│                                                          │
+└─────────────────────────────────────────────────────────┘
+
+===========================================
+COMO USAR
+===========================================
+
+1. Acesse: http://localhost:8080/login.html
+2. Digite o CPF e senha de um cliente acima
+3. Você será redirecionado para o dashboard-cliente-novo.html
+4. O dashboard mostrará automaticamente:
+   - Informações do cliente logado
+   - Processos vinculados ao cliente
+   - Jornadas dos processos com fases específicas
+   - Estatísticas atualizadas
+
+===========================================
+RECOMENDAÇÃO PARA TESTE
+===========================================
+
+Use o cliente "João Silva" (444.444.444-44 / cliente123) 
+pois ele tem 2 processos com diferentes tipos e fases:
+- Processo Trabalhista (em andamento)
+- Processo Civil (em andamento)
+
+Isso permite testar as diferentes jornadas e visualizações.
+

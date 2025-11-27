@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Cliente - Medeiros Camargo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./brand.css">
+    <link rel="icon" type="image/svg+xml" href="./assets/logo-mc.svg">
+    
+    <!-- Incluir bancos de dados -->
+    <script src="users-database.js"></script>
+    <script src="processes-database.js"></script>
+    <script src="process-journeys.js"></script>
+    
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --primary-gold-light: #F4E4BC;
+            --primary-gold-dark: #B8941F;
+            --accent-rose: #E91E63;
+            --accent-rose-light: #F8BBD9;
+            --neutral-dark: #1a1a1a;
+            --neutral-gray: #6b7280;
+            --neutral-light: #f8fafc;
+        }
+        
+        .gradient-primary { 
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-rose)) !important; 
+        }
+        .gradient-gold { 
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-gold-light)) !important; 
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .text-pink-600 { color: var(--primary-gold) !important; }
+        .hover\:text-pink-600:hover { color: var(--primary-gold) !important; }
+        .bg-pink-600 { background-color: var(--primary-gold) !important; }
+        .hover\:bg-pink-700:hover { background-color: var(--primary-gold-dark) !important; }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-rose));
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .close {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        
+        .close:hover {
+            opacity: 0.7;
+        }
+        
+        /* Process journey styles */
+        .journey-step {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .journey-step:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .journey-step.completed {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: white;
+        }
+        
+        .journey-step.current {
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-rose));
+            color: white;
+        }
+        
+        .journey-step.pending {
+            background: #F3F4F6;
+            color: #6B7280;
+        }
+        
+        /* Video container */
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            margin-bottom: 20px;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+        
+        /* Process type badges */
+        .process-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 4px;
+        }
+        
+        .process-badge.trabalhista {
+            background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+            color: white;
+        }
+        
+        .process-badge.penal {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+            color: white;
+        }
+        
+        .process-badge.civil {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: white;
+        }
+        
+        .process-badge.familia {
+            background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+            color: white;
+        }
+        
+        .process-badge.consumidor {
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <img src="./assets/logo-mc.svg" alt="Logo Medeiros Camargo" class="w-10 h-10" />
+                    <div>
+                        <div class="text-lg font-black text-gray-900">MEDEIROS CAMARGO</div>
+                        <div class="text-xs font-semibold text-pink-600">ADVOGADAS ASSOCIADAS</div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-600" id="client-welcome">Bem-vindo, Cliente</span>
+                    <a href="index.html" class="text-gray-600 hover:text-pink-600 font-medium">Sair</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900 mb-2">Meus Processos</h1>
+                    <p class="text-gray-600">Acompanhe o andamento dos seus processos jurídicos</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <span class="text-sm text-gray-500">Última atualização: Hoje às 14:30</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Informações Pessoais -->
+        <div class="bg-white rounded-lg shadow-sm mb-8">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-900">Minhas Informações</h2>
+            </div>
+            <div class="p-6">
+                <div id="clientInfo" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Informações serão carregadas via JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex items-center">
+                    <div class="p-3 bg-blue-100 rounded-lg">
+                        <span class="text-2xl">📋</span>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Processos Ativos</p>
+                        <p id="activeProcesses" class="text-2xl font-bold text-gray-900">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex items-center">
+                    <div class="p-3 bg-green-100 rounded-lg">
+                        <span class="text-2xl">✅</span>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Finalizados</p>
+                        <p id="completedProcesses" class="text-2xl font-bold text-gray-900">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex items-center">
+                    <div class="p-3 bg-yellow-100 rounded-lg">
+                        <span class="text-2xl">⏰</span>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Próxima Audiência</p>
+                        <p id="upcomingEvents" class="text-lg font-bold text-gray-900">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex items-center">
+                    <div class="p-3 bg-purple-100 rounded-lg">
+                        <span class="text-2xl">📊</span>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Progresso Médio</p>
+                        <p class="text-2xl font-bold text-gray-900">65%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Process List -->
+        <div class="space-y-6">
+            <!-- Process 1 -->
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="p-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-4">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <h3 class="text-lg font-semibold text-gray-900 mr-3">Processo Trabalhista - Horas Extras</h3>
+                                <div class="process-badge trabalhista">
+                                    <span class="mr-2">⚖️</span>
+                                    Trabalhista
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">Número: 1234567-89.2024.5.02.0001</p>
+                            <p class="text-sm text-gray-600">Cliente: João Silva • Valor da Causa: R$ 15.000,00</p>
+                        </div>
+                        <div class="mt-4 lg:mt-0 lg:ml-4">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                                Em Andamento
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                            <span>Progresso do Processo</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-3 rounded-full transition-all duration-500" style="width: 65%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Journey Steps -->
+                    <div class="mb-6">
+                        <h4 class="text-md font-semibold text-gray-900 mb-4">Jornada do Processo</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="journey-step completed p-4 rounded-lg" onclick="openModal('protocolo')">
+                                <div class="flex items-center mb-2">
+                                    <span class="text-2xl mr-3">📝</span>
+                                    <div>
+                                        <h5 class="font-semibold">Protocolo</h5>
+                                        <p class="text-sm opacity-90">Inicial do processo</p>
+                                    </div>
+                                </div>
+                                <div class="text-xs opacity-75">✅ Concluído em 15/01/2024</div>
+                            </div>
+                            
+                            <div class="journey-step current p-4 rounded-lg" onclick="openModal('conciliacao')">
+                                <div class="flex items-center mb-2">
+                                    <span class="text-2xl mr-3">🤝</span>
+                                    <div>
+                                        <h5 class="font-semibold">Conciliação</h5>
+                                        <p class="text-sm opacity-90">Tentativa de acordo</p>
+                                    </div>
+                                </div>
+                                <div class="text-xs opacity-75">🔄 Em andamento</div>
+                            </div>
+                            
+                            <div class="journey-step pending p-4 rounded-lg" onclick="openModal('instrucao')">
+                                <div class="flex items-center mb-2">
+                                    <span class="text-2xl mr-3">⚖️</span>
+                                    <div>
+                                        <h5 class="font-semibold">Instrução</h5>
+                                        <p class="text-sm">Fase probatória</p>
+                                    </div>
+                                </div>
+                                <div class="text-xs text-gray-500">⏳ Aguardando</div>
+                            </div>
+                            
+                            <div class="journey-step pending p-4 rounded-lg" onclick="openModal('sentenca')">
+                                <div class="flex items-center mb-2">
+                                    <span class="text-2xl mr-3">⚖️</span>
+                                    <div>
+                                        <h5 class="font-semibold">Sentença</h5>
+                                        <p class="text-sm">Decisão judicial</p>
+                                    </div>
+                                </div>
+                                <div class="text-xs text-gray-500">⏳ Aguardando</div>
+                            </div>
+                            
+                            <div class="journey-step pending p-4 rounded-lg" onclick="openModal('recurso')">
+                                <div class="flex items-center mb-2">
+                                    <span class="text-2xl mr-3">📄</span>
+                                    <div>
+                                        <h5 class="font-semibold">Recurso</h5>
+                                        <p class="text-sm">Impugnação</p>
+                                    </div>
+                                </div>
+                                <div class="text-xs text-gray-500">⏳ Aguardando</div>
+                            </div>
+                            
+                            <div class="journey-step pending p-4 rounded-lg" onclick="openModal('finalizado')">
+                                <div class="flex items-center mb-2">
+                                    <span class="text-2xl mr-3">✅</span>
+                                    <div>
+                                        <h5 class="font-semibold">Finalizado</h5>
+                                        <p class="text-sm">Processo concluído</p>
+                                    </div>
+                                </div>
+                                <div class="text-xs text-gray-500">⏳ Aguardando</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button class="flex-1 bg-pink-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-pink-700 transition-colors">
+                            📞 Falar com Advogada
+                        </button>
+                        <button class="flex-1 bg-green-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-green-600 transition-colors">
+                            💬 WhatsApp
+                        </button>
+                        <button class="flex-1 bg-blue-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-blue-600 transition-colors">
+                            📄 Ver Documentos
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Process 2 -->
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="p-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-4">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <h3 class="text-lg font-semibold text-gray-900 mr-3">Processo Civil - Cobrança</h3>
+                                <div class="process-badge civil">
+                                    <span class="mr-2">📋</span>
+                                    Civil
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">Número: 9876543-21.2024.5.02.0002</p>
+                            <p class="text-sm text-gray-600">Cliente: João Silva • Valor da Causa: R$ 8.500,00</p>
+                        </div>
+                        <div class="mt-4 lg:mt-0 lg:ml-4">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                                Em Andamento
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                            <span>Progresso do Processo</span>
+                            <span>40%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-green-500 to-green-600 h-3 rounded-full transition-all duration-500" style="width: 40%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Journey Steps -->
+                    <div class="mb-6">
+                        <h4 class="text-md font-semibold text-gray-900 mb-4">Jornada do Processo</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="journey-step completed p-4 rounded-lg" onclick="openModal('protocolo')">
+                                <div class="flex items-center mb-2">
+                                    <span class="text-2xl mr-3">📝</span>
+                                    <div>
+                                        <h5 class="font-semibold">Protocolo</h5>
+                                        <p class="text-sm opacity-90">Inicial do processo</p>
+                                    </div>
+                                </div>
+                                <div class="text-xs opacity-75">✅ Concluído em 20/01/2024</div>
+                            </div>
+                            
+                            <div class="journey-step pending p-4 rounded-lg" onclick="openModal('conciliacao')">
+                                <div class="flex items-center mb-2">
+                                    <span class="text-2xl mr-3">🤝</span>
+                                    <div>
+                                        <h5 class="font-semibold">Conciliação</h5>
+                                        <p class="text-sm">Tentativa de acordo</p>
+                                    </div>
+                                </div>
+                                <div class="text-xs text-gray-500">⏳ Aguardando</div>
+                            </div>
+                            
+                            <div class="journey-step pending p-4 rounded-lg" onclick="openModal('instrucao')">
+                                <div class="flex items-center mb-2">
+                                    <span class="text-2xl mr-3">⚖️</span>
+                                    <div>
+                                        <h5 class="font-semibold">Instrução</h5>
+                                        <p class="text-sm">Fase probatória</p>
+                                    </div>
+                                </div>
+                                <div class="text-xs text-gray-500">⏳ Aguardando</div>
+                            </div>
+                            
+                            <div class="journey-step pending p-4 rounded-lg" onclick="openModal('sentenca')">
+                                <div class="flex items-center mb-2">
+                                    <span class="text-2xl mr-3">⚖️</span>
+                                    <div>
+                                        <h5 class="font-semibold">Sentença</h5>
+                                        <p class="text-sm">Decisão judicial</p>
+                                    </div>
+                                </div>
+                                <div class="text-xs text-gray-500">⏳ Aguardando</div>
+                            </div>
+                            
+                            <div class="journey-step pending p-4 rounded-lg" onclick="openModal('recurso')">
+                                <div class="flex items-center mb-2">
+                                    <span class="text-2xl mr-3">📄</span>
+                                    <div>
+                                        <h5 class="font-semibold">Recurso</h5>
+                                        <p class="text-sm">Impugnação</p>
+                                    </div>
+                                </div>
+                                <div class="text-xs text-gray-500">⏳ Aguardando</div>
+                            </div>
+                            
+                            <div class="journey-step pending p-4 rounded-lg" onclick="openModal('finalizado')">
+                                <div class="flex items-center mb-2">
+                                    <span class="text-2xl mr-3">✅</span>
+                                    <div>
+                                        <h5 class="font-semibold">Finalizado</h5>
+                                        <p class="text-sm">Processo concluído</p>
+                                    </div>
+                                </div>
+                                <div class="text-xs text-gray-500">⏳ Aguardando</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button class="flex-1 bg-pink-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-pink-700 transition-colors">
+                            📞 Falar com Advogada
+                        </button>
+                        <button class="flex-1 bg-green-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-green-600 transition-colors">
+                            💬 WhatsApp
+                        </button>
+                        <button class="flex-1 bg-blue-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-blue-600 transition-colors">
+                            📄 Ver Documentos
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title" class="text-xl font-bold">Título da Fase</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="modal-video" class="video-container">
+                    <!-- Video será inserido aqui -->
+                </div>
+                <div id="modal-description">
+                    <!-- Descrição será inserida aqui -->
+                </div>
+                <div class="mt-6 flex justify-end">
+                    <button onclick="closeModal()" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                        Fechar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados das fases específicas por tipo de processo
+        const processPhases = {
+            protocolo: {
+                title: "Fase de Protocolo",
+                description: `
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">📝 Protocolo do Processo</h3>
+                    <p class="text-gray-700 mb-4">
+                        Esta é a fase inicial do processo, onde sua petição inicial é protocolada no tribunal competente. 
+                        Nesta etapa, o juiz analisa a documentação e decide se o processo pode prosseguir.
+                    </p>
+                    <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold text-blue-900 mb-2">O que acontece nesta fase:</h4>
+                        <ul class="list-disc list-inside text-blue-800 space-y-1">
+                            <li>Análise da petição inicial pelo juiz</li>
+                            <li>Verificação da competência do tribunal</li>
+                            <li>Concessão ou indeferimento do pedido</li>
+                            <li>Citação do réu (se deferido)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-green-900 mb-2">Status atual:</h4>
+                        <p class="text-green-800">✅ Concluído em 15/01/2024 - Processo deferido e réu citado</p>
+                    </div>
+                `,
+                videoId: "jqWnJqKqGzI" // Vídeo sobre protocolo de processo judicial
+            },
+            conciliacao: {
+                title: "Fase de Conciliação",
+                description: `
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">🤝 Conciliação e Mediação</h3>
+                    <p class="text-gray-700 mb-4">
+                        Nesta fase, as partes têm a oportunidade de resolver o conflito através de um acordo. 
+                        É uma tentativa de resolver o processo de forma mais rápida e eficiente.
+                    </p>
+                    <div class="bg-yellow-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold text-yellow-900 mb-2">O que acontece nesta fase:</h4>
+                        <ul class="list-disc list-inside text-yellow-800 space-y-1">
+                            <li>Conciliação com o juiz ou conciliador</li>
+                            <li>Negociação entre as partes</li>
+                            <li>Possível acordo ou transação</li>
+                            <li>Se não houver acordo, processo continua</li>
+                        </ul>
+                    </div>
+                    <div class="bg-orange-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-orange-900 mb-2">Status atual:</h4>
+                        <p class="text-orange-800">🔄 Em andamento - Audiência marcada para 20/02/2024</p>
+                    </div>
+                `,
+                videoId: "3JZ_D3ELwOQ" // Vídeo sobre conciliação judicial
+            },
+            instrucao: {
+                title: "Fase de Instrução",
+                description: `
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">⚖️ Instrução do Processo</h3>
+                    <p class="text-gray-700 mb-4">
+                        Esta é a fase probatória, onde são produzidas as provas necessárias para embasar a decisão. 
+                        É onde acontecem as audiências, depoimentos e produção de documentos.
+                    </p>
+                    <div class="bg-purple-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold text-purple-900 mb-2">O que acontece nesta fase:</h4>
+                        <ul class="list-disc list-inside text-purple-800 space-y-1">
+                            <li>Produção de provas documentais</li>
+                            <li>Audiências de instrução</li>
+                            <li>Depoimentos das testemunhas</li>
+                            <li>Perícias técnicas</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-gray-900 mb-2">Status atual:</h4>
+                        <p class="text-gray-800">⏳ Aguardando - Será iniciada após a conciliação</p>
+                    </div>
+                `,
+                videoId: "6JQm5aSjX6E" // Vídeo sobre instrução probatória
+            },
+            sentenca: {
+                title: "Sentença",
+                description: `
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">⚖️ Sentença Judicial</h3>
+                    <p class="text-gray-700 mb-4">
+                        A sentença é a decisão final do juiz sobre o mérito da causa. É o momento em que o magistrado 
+                        analisa todas as provas e argumentos para decidir quem tem razão.
+                    </p>
+                    <div class="bg-indigo-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold text-indigo-900 mb-2">O que acontece nesta fase:</h4>
+                        <ul class="list-disc list-inside text-indigo-800 space-y-1">
+                            <li>Análise de todas as provas produzidas</li>
+                            <li>Aplicação da lei ao caso concreto</li>
+                            <li>Decisão sobre o mérito da causa</li>
+                            <li>Publicação da sentença</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-gray-900 mb-2">Status atual:</h4>
+                        <p class="text-gray-800">⏳ Aguardando - Será proferida após a instrução</p>
+                    </div>
+                `,
+                videoId: "5qap5aO4i9A" // Vídeo sobre sentença judicial
+            },
+            recurso: {
+                title: "Recurso",
+                description: `
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">📄 Recursos Judiciais</h3>
+                    <p class="text-gray-700 mb-4">
+                        Os recursos são meios de impugnar a decisão judicial. Permitem que uma parte insatisfeita 
+                        com a sentença possa questionar a decisão em instância superior.
+                    </p>
+                    <div class="bg-red-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold text-red-900 mb-2">Tipos de recursos:</h4>
+                        <ul class="list-disc list-inside text-red-800 space-y-1">
+                            <li>Apelação - para Tribunal de Justiça</li>
+                            <li>Recurso Especial - para STJ</li>
+                            <li>Recurso Extraordinário - para STF</li>
+                            <li>Embargos de Declaração</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-gray-900 mb-2">Status atual:</h4>
+                        <p class="text-gray-800">⏳ Aguardando - Disponível após a sentença</p>
+                    </div>
+                `,
+                videoId: "M8JArN8mgU0" // Vídeo sobre recursos judiciais
+            },
+            finalizado: {
+                title: "Processo Finalizado",
+                description: `
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">✅ Processo Concluído</h3>
+                    <p class="text-gray-700 mb-4">
+                        O processo chegou ao fim! Todas as etapas foram cumpridas e a decisão final foi proferida. 
+                        Agora é o momento de executar a sentença, se necessário.
+                    </p>
+                    <div class="bg-green-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-semibold text-green-900 mb-2">O que acontece agora:</h4>
+                        <ul class="list-disc list-inside text-green-800 space-y-1">
+                            <li>Execução da sentença (se procedente)</li>
+                            <li>Cumprimento da decisão judicial</li>
+                            <li>Arquivamento definitivo do processo</li>
+                            <li>Encerramento do caso</li>
+                        </ul>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-green-900 mb-2">Status atual:</h4>
+                        <p class="text-green-800">✅ Processo finalizado em 10/12/2023</p>
+                    </div>
+                `,
+                videoId: "jNQXAC9IVRw" // Vídeo sobre execução de sentença
+            }
+        };
+
+        function openModal(phaseKey) {
+            const phase = processPhases[phaseKey];
+            if (!phase) return;
+
+            document.getElementById('modal-title').textContent = phase.title;
+            document.getElementById('modal-description').innerHTML = phase.description;
+            
+            // Criar iframe do YouTube
+            const videoContainer = document.getElementById('modal-video');
+            videoContainer.innerHTML = `
+                <iframe 
+                    src="https://www.youtube.com/embed/${phase.videoId}?autoplay=1&rel=0" 
+                    title="${phase.title}" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            `;
+            
+            document.getElementById('modal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            
+            // Limpar o vídeo para parar a reprodução
+            document.getElementById('modal-video').innerHTML = '';
+        }
+
+        // Fechar modal ao clicar fora dele
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Fechar modal com ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Verificar se o usuário está logado
+        const user = JSON.parse(sessionStorage.getItem('user'));
+        if (!user) {
+            window.location.href = 'login.html';
+        }
+
+        // Atualizar welcome message
+        if (user) {
+            document.getElementById('client-welcome').textContent = `Bem-vindo, ${user.name}`;
+            loadClientData(user);
+        }
+
+        function loadClientData(user) {
+            // Buscar dados completos do cliente
+            const clientData = usersDatabase.getUserById(user.cpf.replace(/\D/g, ''));
+            
+            if (clientData) {
+                // Carregar informações pessoais
+                loadClientInfo(clientData);
+                
+                // Carregar estatísticas
+                loadClientStats(clientData.id);
+                
+                // Carregar processos
+                loadClientProcesses(clientData.id);
+            }
+        }
+
+        function loadClientInfo(client) {
+            const clientInfoDiv = document.getElementById('clientInfo');
+            
+            clientInfoDiv.innerHTML = `
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="text-sm font-medium text-gray-500 mb-2">Dados Pessoais</h3>
+                        <div class="space-y-2">
+                            <p><strong>Nome:</strong> ${client.name} ${client.lastName}</p>
+                            <p><strong>CPF:</strong> ${client.cpf}</p>
+                            <p><strong>Email:</strong> ${client.email}</p>
+                            <p><strong>Telefone:</strong> ${client.phone}</p>
+                            <p><strong>Data de Nascimento:</strong> ${new Date(client.personalInfo.birthDate).toLocaleDateString('pt-BR')}</p>
+                            <p><strong>Estado Civil:</strong> ${client.personalInfo.maritalStatus}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-medium text-gray-500 mb-2">Endereço</h3>
+                        <div class="space-y-2">
+                            <p><strong>Rua:</strong> ${client.address.street}</p>
+                            <p><strong>Bairro:</strong> ${client.address.neighborhood}</p>
+                            <p><strong>Cidade:</strong> ${client.address.city} - ${client.address.state}</p>
+                            <p><strong>CEP:</strong> ${client.address.zipCode}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="text-sm font-medium text-gray-500 mb-2">Informações Profissionais</h3>
+                        <div class="space-y-2">
+                            <p><strong>Profissão:</strong> ${client.personalInfo.profession}</p>
+                            <p><strong>Empresa:</strong> ${client.workInfo.company}</p>
+                            <p><strong>Cargo:</strong> ${client.workInfo.position}</p>
+                            <p><strong>Salário:</strong> ${client.workInfo.salary}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-medium text-gray-500 mb-2">Contato de Emergência</h3>
+                        <div class="space-y-2">
+                            <p><strong>Nome:</strong> ${client.personalInfo.emergencyContact.name}</p>
+                            <p><strong>Telefone:</strong> ${client.personalInfo.emergencyContact.phone}</p>
+                            <p><strong>Parentesco:</strong> ${client.personalInfo.emergencyContact.relationship}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadClientStats(clientId) {
+            const processes = processesDatabase.getProcessesByClient(clientId);
+            const activeProcesses = processes.filter(p => p.status === 'em_andamento').length;
+            const completedProcesses = processes.filter(p => p.status === 'concluido').length;
+            
+            // Próximos eventos (7 dias)
+            const upcomingEvents = processesDatabase.getUpcomingEvents(7);
+            const clientUpcomingEvents = upcomingEvents.filter(e => e.clientId === clientId);
+            
+            document.getElementById('activeProcesses').textContent = activeProcesses;
+            document.getElementById('completedProcesses').textContent = completedProcesses;
+            
+            if (clientUpcomingEvents.length > 0) {
+                const nextEvent = clientUpcomingEvents[0];
+                const eventDate = new Date(nextEvent.date).toLocaleDateString('pt-BR');
+                document.getElementById('upcomingEvents').textContent = eventDate;
+            } else {
+                document.getElementById('upcomingEvents').textContent = 'Nenhuma';
+            }
+        }
+
+        function loadClientProcesses(clientId) {
+            const processes = processesDatabase.getProcessesByClient(clientId);
+            const processesContainer = document.querySelector('.processes-list');
+            
+            if (processes.length === 0) {
+                processesContainer.innerHTML = `
+                    <div class="text-center py-8">
+                        <p class="text-gray-500">Nenhum processo encontrado.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            processesContainer.innerHTML = processes.map(process => {
+                const progress = calculateProgress(process.phases);
+                const statusColor = getStatusColor(process.status);
+                const typeIcon = getProcessTypeIcon(process.type);
+                
+                return `
+                    <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                        <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
+                            <div class="flex-1">
+                                <div class="flex items-center mb-2">
+                                    <span class="text-2xl mr-3">${typeIcon}</span>
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gray-900">${process.title}</h3>
+                                        <p class="text-sm text-gray-600">${process.caseNumber}</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-3">${process.description}</p>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="process-badge ${getProcessTypeClass(process.type)}">
+                                        ${getProcessTypeName(process.type)}
+                                    </span>
+                                    <span class="px-3 py-1 text-xs font-medium rounded-full ${statusColor}">
+                                        ${process.status.replace('_', ' ').toUpperCase()}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="mt-4 md:mt-0 md:ml-4">
+                                <div class="text-right">
+                                    <p class="text-sm text-gray-600">Valor</p>
+                                    <p class="text-lg font-semibold text-gray-900">${process.value}</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm text-gray-600 mb-2">
+                                <span>Progresso</span>
+                                <span>${progress}%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-pink-600 to-rose-600 h-2 rounded-full" style="width: ${progress}%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                            <div class="text-sm text-gray-600 mb-2 md:mb-0">
+                                <p><strong>Juiz:</strong> ${process.judge}</p>
+                                <p><strong>Vara:</strong> ${process.court}</p>
+                            </div>
+                            <button onclick="showProcessJourney('${process.id}', '${process.type}')" class="bg-gradient-to-r from-pink-600 to-rose-600 text-white px-4 py-2 rounded-lg hover:from-pink-700 hover:to-rose-700 transition-colors">
+                                Ver Jornada do Processo
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function calculateProgress(phases) {
+            const totalPhases = Object.keys(phases).length;
+            const completedPhases = Object.values(phases).filter(phase => phase.status === 'concluido').length;
+            return Math.round((completedPhases / totalPhases) * 100);
+        }
+
+        function getStatusColor(status) {
+            const colors = {
+                'em_andamento': 'bg-yellow-100 text-yellow-800',
+                'concluido': 'bg-green-100 text-green-800',
+                'suspenso': 'bg-gray-100 text-gray-800',
+                'arquivado': 'bg-red-100 text-red-800'
+            };
+            return colors[status] || 'bg-gray-100 text-gray-800';
+        }
+
+        function getProcessTypeIcon(type) {
+            const icons = {
+                'trabalhista': '⚖️',
+                'civil': '📋',
+                'penal': '🔒',
+                'familia': '👨‍👩‍👧‍👦',
+                'consumidor': '🛒'
+            };
+            return icons[type] || '📄';
+        }
+
+        function getProcessTypeClass(type) {
+            const classes = {
+                'trabalhista': 'bg-blue-100 text-blue-800',
+                'civil': 'bg-green-100 text-green-800',
+                'penal': 'bg-red-100 text-red-800',
+                'familia': 'bg-purple-100 text-purple-800',
+                'consumidor': 'bg-orange-100 text-orange-800'
+            };
+            return classes[type] || 'bg-gray-100 text-gray-800';
+        }
+
+        function getProcessTypeName(type) {
+            const names = {
+                'trabalhista': 'Trabalhista',
+                'civil': 'Civil',
+                'penal': 'Penal',
+                'familia': 'Família',
+                'consumidor': 'Consumidor'
+            };
+            return names[type] || type;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Advogada - Medeiros Camargo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./brand.css">
+    <link rel="icon" type="image/svg+xml" href="./assets/logo-mc.svg">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --primary-gold-light: #F4E4BC;
+            --primary-gold-dark: #B8941F;
+            --accent-rose: #E91E63;
+            --accent-rose-light: #F8BBD9;
+            --neutral-dark: #1a1a1a;
+            --neutral-gray: #6b7280;
+            --neutral-light: #f8fafc;
+        }
+        
+        .gradient-primary { 
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-rose)) !important; 
+        }
+        .gradient-gold { 
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-gold-light)) !important; 
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .text-pink-600 { color: var(--primary-gold) !important; }
+        .hover\:text-pink-600:hover { color: var(--primary-gold) !important; }
+        .bg-pink-600 { background-color: var(--primary-gold) !important; }
+        .hover\:bg-pink-700:hover { background-color: var(--primary-gold-dark) !important; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <img src="./assets/logo-mc.svg" alt="Logo Medeiros Camargo" class="w-10 h-10" />
+                    <div>
+                        <div class="text-lg font-black text-gray-900">MEDEIROS CAMARGO</div>
+                        <div class="text-xs font-semibold text-pink-600">ADVOGADAS ASSOCIADAS</div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-600" id="user-welcome">Bem-vinda, Advogada</span>
+                    <a href="index.html" class="text-gray-600 hover:text-pink-600 font-medium">Sair</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menu Lateral -->
+    <div class="fixed left-0 top-16 w-64 h-[calc(100vh-4rem)] bg-gray-900 text-white z-40 overflow-y-auto">
+        <div class="p-3">
+            <nav class="space-y-1">
+                <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-300 rounded-lg hover:bg-gray-800 hover:text-white transition-colors sidebar-link active" data-section="dashboard">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v2H8V5z"></path>
+                    </svg>
+                    Dashboard
+                </a>
+                
+                <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-300 rounded-lg hover:bg-gray-800 hover:text-white transition-colors sidebar-link" data-section="processes">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    Processos
+                </a>
+                
+                <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-300 rounded-lg hover:bg-gray-800 hover:text-white transition-colors sidebar-link" data-section="deadlines">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Prazos
+                </a>
+                
+                <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-300 rounded-lg hover:bg-gray-800 hover:text-white transition-colors sidebar-link" data-section="calendar">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    Calendário
+                </a>
+                
+                <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-300 rounded-lg hover:bg-gray-800 hover:text-white transition-colors sidebar-link" data-section="clients">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                    </svg>
+                    Clientes
+                </a>
+                
+                <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-300 rounded-lg hover:bg-gray-800 hover:text-white transition-colors sidebar-link" data-section="expertise">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                    </svg>
+                    Perícias
+                </a>
+                
+                <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-300 rounded-lg hover:bg-gray-800 hover:text-white transition-colors sidebar-link" data-section="pje-integration">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                    PJe
+                </a>
+                
+                <a href="#" class="flex items-center px-3 py-2 text-sm text-gray-300 rounded-lg hover:bg-gray-800 hover:text-white transition-colors sidebar-link" data-section="tribunals">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                    </svg>
+                    Tribunais
+                </a>
+                
+                <a href="login.html" class="flex items-center px-3 py-2 text-sm text-red-300 rounded-lg hover:bg-red-900 hover:text-red-100 transition-colors sidebar-link mt-4 border-t border-gray-700 pt-4">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                    </svg>
+                    Sair
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div class="ml-64 h-[calc(100vh-4rem)] overflow-hidden bg-gray-50 flex flex-col">
+        <!-- Dashboard Principal -->
+        <div id="section-dashboard" class="section-content p-3 flex flex-col h-full overflow-hidden">
+            <div class="mb-2 flex-shrink-0">
+                <h1 class="text-xl font-bold text-gray-900 mb-0.5">Dashboard da Advogada</h1>
+                <p class="text-xs text-gray-600">Visão geral dos processos e atividades</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 mb-2 flex-shrink-0">
+                <div class="bg-white rounded-lg shadow-sm p-3">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-blue-100 rounded-lg">
+                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-xs font-medium text-gray-600">Total de Processos</p>
+                            <p class="text-xl font-bold text-gray-900">24</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-sm p-3">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-green-100 rounded-lg">
+                            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-xs font-medium text-gray-600">Clientes Ativos</p>
+                            <p class="text-xl font-bold text-gray-900">18</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-sm p-3">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-yellow-100 rounded-lg">
+                            <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-xs font-medium text-gray-600">Prazos Críticos</p>
+                            <p class="text-xl font-bold text-gray-900">5</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-sm p-3">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-red-100 rounded-lg">
+                            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-xs font-medium text-gray-600">Audiências Hoje</p>
+                            <p class="text-xl font-bold text-gray-900">2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Principal -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 flex-1 min-h-0 overflow-hidden">
+                <!-- Prazos Críticos -->
+                <div class="bg-white rounded-lg shadow-sm p-2 flex flex-col overflow-hidden">
+                    <h3 class="text-sm font-semibold text-gray-900 mb-1 flex-shrink-0">Prazos Críticos</h3>
+                    <div class="space-y-1 flex-1 overflow-y-auto">
+                        <div class="p-2 bg-red-50 rounded-lg border-l-4 border-red-400">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="text-sm font-medium text-gray-900">Contestação</h4>
+                                    <p class="text-xs text-gray-600">João Silva vs Empresa ABC</p>
+                                    <p class="text-xs text-red-600">Vence em 2 dias</p>
+                                </div>
+                                <span class="text-red-600 text-xs">⚠️</span>
+                            </div>
+                        </div>
+                        <div class="p-2 bg-orange-50 rounded-lg border-l-4 border-orange-400">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="text-sm font-medium text-gray-900">Réplica</h4>
+                                    <p class="text-xs text-gray-600">Maria Santos vs Banco XYZ</p>
+                                    <p class="text-xs text-orange-600">Vence em 5 dias</p>
+                                </div>
+                                <span class="text-orange-600 text-xs">⏰</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Próximas Audiências -->
+                <div class="bg-white rounded-lg shadow-sm p-2 flex flex-col overflow-hidden">
+                    <h3 class="text-sm font-semibold text-gray-900 mb-1 flex-shrink-0">Próximas Audiências</h3>
+                    <div class="space-y-1 flex-1 overflow-y-auto">
+                        <div class="p-2 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="text-sm font-medium text-gray-900">Audiência de Conciliação</h4>
+                                    <p class="text-xs text-gray-600">Ana Costa vs Empresa DEF</p>
+                                    <p class="text-xs text-blue-600">Amanhã - 14:00</p>
+                                </div>
+                                <span class="text-blue-600 text-xs">📅</span>
+                            </div>
+                        </div>
+                        <div class="p-2 bg-green-50 rounded-lg border-l-4 border-green-400">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="text-sm font-medium text-gray-900">Perícia Médica</h4>
+                                    <p class="text-xs text-gray-600">Carlos Lima vs Seguradora</p>
+                                    <p class="text-xs text-green-600">Quinta - 10:00</p>
+                                </div>
+                                <span class="text-green-600 text-xs">🏥</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Processos Recentes -->
+                <div class="bg-white rounded-lg shadow-sm p-2 flex flex-col overflow-hidden">
+                    <h3 class="text-sm font-semibold text-gray-900 mb-1 flex-shrink-0">Processos Recentes</h3>
+                    <div class="space-y-1 flex-1 overflow-y-auto">
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-900">Ação Trabalhista</h4>
+                                <p class="text-xs text-gray-600">Pedro Oliveira vs Empresa GHI</p>
+                            </div>
+                            <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Em Andamento</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-900">Ação de Cobrança</h4>
+                                <p class="text-xs text-gray-600">Lucia Ferreira vs Loja JKL</p>
+                            </div>
+                            <span class="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full">Aguardando</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ações Rápidas -->
+                <div class="bg-white rounded-lg shadow-sm p-2 flex flex-col overflow-hidden">
+                    <h3 class="text-sm font-semibold text-gray-900 mb-1 flex-shrink-0">Ações Rápidas</h3>
+                    <div class="grid grid-cols-2 gap-2 flex-shrink-0">
+                        <button class="p-2 bg-gradient-to-r from-pink-600 to-rose-600 text-white rounded-lg hover:from-pink-700 hover:to-rose-700 transition-colors">
+                            <div class="text-center">
+                                <div class="text-lg mb-1">📝</div>
+                                <div class="text-xs font-medium">Novo Processo</div>
+                            </div>
+                        </button>
+                        <button class="p-2 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-colors">
+                            <div class="text-center">
+                                <div class="text-lg mb-1">👥</div>
+                                <div class="text-xs font-medium">Novo Cliente</div>
+                            </div>
+                        </button>
+                        <button class="p-2 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-lg hover:from-green-700 hover:to-green-800 transition-colors">
+                            <div class="text-center">
+                                <div class="text-lg mb-1">📅</div>
+                                <div class="text-xs font-medium">Agendar</div>
+                            </div>
+                        </button>
+                        <button class="p-2 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 transition-colors">
+                            <div class="text-center">
+                                <div class="text-lg mb-1">📊</div>
+                                <div class="text-xs font-medium">Relatórios</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Outras seções (ocultas por padrão) -->
+        <div id="section-processes" class="section-content hidden p-3 flex flex-col h-full overflow-hidden">
+            <div class="mb-2 flex-shrink-0">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900 mb-0.5">Processos</h1>
+                        <p class="text-xs text-gray-600">Gerencie todos os processos jurídicos</p>
+                    </div>
+                    <button class="px-3 py-1.5 bg-gradient-to-r from-pink-600 to-rose-600 text-white rounded-lg hover:from-pink-700 hover:to-rose-700 transition-colors font-medium text-sm">
+                        + Novo Processo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="bg-white rounded-lg shadow-sm p-2 mb-2 flex-shrink-0">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+                    <select id="filterType" class="border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-pink-600">
+                        <option value="">Todos os Tipos</option>
+                        <option value="trabalhista">Trabalhista</option>
+                        <option value="civil">Civil</option>
+                        <option value="penal">Penal</option>
+                        <option value="familia">Família</option>
+                        <option value="consumidor">Consumidor</option>
+                    </select>
+                    <select id="filterStatus" class="border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-pink-600">
+                        <option value="">Todos os Status</option>
+                        <option value="em_andamento">Em Andamento</option>
+                        <option value="concluido">Concluído</option>
+                        <option value="pendente">Pendente</option>
+                    </select>
+                    <select id="filterPriority" class="border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-pink-600">
+                        <option value="">Todas as Prioridades</option>
+                        <option value="alta">Alta</option>
+                        <option value="media">Média</option>
+                        <option value="baixa">Baixa</option>
+                    </select>
+                    <input type="text" id="searchProcess" placeholder="Buscar processo..." class="border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-pink-600">
+                </div>
+            </div>
+
+            <!-- Lista de Processos -->
+            <div class="bg-white rounded-lg shadow-sm p-2 flex-1 overflow-y-auto">
+                <div id="processesList" class="space-y-2">
+                    <!-- Processos serão carregados aqui -->
+                </div>
+            </div>
+        </div>
+
+        <div id="section-deadlines" class="section-content hidden p-3 flex flex-col h-full overflow-hidden">
+            <div class="mb-2 flex-shrink-0">
+                <h1 class="text-xl font-bold text-gray-900 mb-0.5">Gestão de Prazos</h1>
+                <p class="text-xs text-gray-600">Controle detalhado de prazos processuais</p>
+            </div>
+
+            <!-- Alertas de Prazos Críticos -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 mb-2 flex-shrink-0">
+                <div class="bg-red-50 border-l-4 border-red-500 rounded-lg p-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-medium text-red-800">Prazos Críticos</p>
+                            <p class="text-xl font-bold text-red-900" id="criticalDeadlines">0</p>
+                        </div>
+                        <svg class="w-8 h-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 rounded-lg p-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-medium text-yellow-800">Vencendo em 7 dias</p>
+                            <p class="text-xl font-bold text-yellow-900" id="weekDeadlines">0</p>
+                        </div>
+                        <svg class="w-8 h-8 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="bg-blue-50 border-l-4 border-blue-500 rounded-lg p-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-medium text-blue-800">Total de Prazos</p>
+                            <p class="text-xl font-bold text-blue-900" id="totalDeadlines">0</p>
+                        </div>
+                        <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de Prazos -->
+            <div class="bg-white rounded-lg shadow-sm p-2 flex-1 overflow-y-auto">
+                <div id="deadlinesList" class="space-y-2">
+                    <!-- Prazos serão carregados aqui -->
+                </div>
+            </div>
+        </div>
+
+        <div id="section-calendar" class="section-content hidden p-3 flex flex-col h-full overflow-hidden">
+            <div class="mb-2 flex-shrink-0">
+                <h1 class="text-xl font-bold text-gray-900 mb-0.5">Calendário</h1>
+                <p class="text-xs text-gray-600">Audiências, perícias e prazos</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Calendário -->
+                <div class="lg:col-span-2 bg-white rounded-lg shadow-sm p-6">
+                    <div id="calendarContainer" class="mb-4">
+                        <!-- Calendário será renderizado aqui -->
+                        <div class="text-center py-12 text-gray-500">
+                            <svg class="w-16 h-16 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <p>Calendário será implementado em breve</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Próximos Eventos -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Próximos Eventos</h3>
+                    <div id="upcomingEvents" class="space-y-3">
+                        <!-- Eventos serão carregados aqui -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="section-clients" class="section-content hidden p-3 flex flex-col h-full overflow-hidden">
+            <div class="mb-2 flex-shrink-0">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900 mb-0.5">Clientes</h1>
+                        <p class="text-xs text-gray-600">Gerencie todos os clientes</p>
+                    </div>
+                    <button class="px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-colors font-medium">
+                        + Novo Cliente
+                    </button>
+                </div>
+            </div>
+
+            <!-- Busca -->
+            <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+                <input type="text" id="searchClient" placeholder="Buscar cliente por nome, CPF ou email..." class="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-pink-600">
+            </div>
+
+            <!-- Lista de Clientes -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div id="clientsList">
+                    <!-- Clientes serão carregados aqui -->
+                </div>
+            </div>
+        </div>
+
+        <div id="section-expertise" class="section-content hidden p-3 flex flex-col h-full overflow-hidden">
+            <div class="mb-2 flex-shrink-0">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900 mb-0.5">Perícias</h1>
+                        <p class="text-xs text-gray-600">Agendamento e controle de perícias</p>
+                    </div>
+                    <button class="px-3 py-1.5 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-lg hover:from-green-700 hover:to-green-800 transition-colors font-medium text-sm">
+                        + Agendar Perícia
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="bg-white rounded-lg shadow-sm p-2 mb-2 flex-shrink-0">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                    <select class="border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-pink-600">
+                        <option value="">Todos os Status</option>
+                        <option value="agendada">Agendada</option>
+                        <option value="realizada">Realizada</option>
+                        <option value="cancelada">Cancelada</option>
+                    </select>
+                    <input type="date" class="border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-pink-600">
+                    <input type="text" placeholder="Buscar perícia..." class="border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-pink-600">
+                </div>
+            </div>
+
+            <!-- Lista de Perícias -->
+            <div class="bg-white rounded-lg shadow-sm p-2 flex-1 overflow-y-auto">
+                <div id="expertiseList" class="space-y-2">
+                    <!-- Perícias serão carregadas aqui -->
+                </div>
+            </div>
+        </div>
+
+        <div id="section-pje-integration" class="section-content hidden p-3 flex flex-col h-full overflow-hidden">
+            <div class="mb-2 flex-shrink-0">
+                <h1 class="text-xl font-bold text-gray-900 mb-0.5">Integração PJe</h1>
+                <p class="text-xs text-gray-600">Captura automática de dados do PJe</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Status da Integração -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Status da Integração</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-green-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
+                                <span class="font-medium text-gray-900">Conexão Ativa</span>
+                            </div>
+                            <span class="text-sm text-gray-600">Online</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-blue-50 rounded-lg">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-blue-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                <span class="font-medium text-gray-900">Processos Sincronizados</span>
+                            </div>
+                            <span class="text-sm text-gray-600" id="syncedProcesses">0</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-purple-50 rounded-lg">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-purple-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="font-medium text-gray-900">Última Sincronização</span>
+                            </div>
+                            <span class="text-sm text-gray-600" id="lastSync">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ações -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Ações</h3>
+                    <div class="space-y-3">
+                        <button class="w-full px-4 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-lg hover:from-blue-700 hover:to-blue-800 transition-colors font-medium text-left">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                </svg>
+                                Sincronizar Agora
+                            </div>
+                        </button>
+                        <button class="w-full px-4 py-3 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-lg hover:from-green-700 hover:to-green-800 transition-colors font-medium text-left">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                Exportar Dados
+                            </div>
+                        </button>
+                        <button class="w-full px-4 py-3 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:to-purple-800 transition-colors font-medium text-left">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                Configurações
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="section-tribunals" class="section-content hidden p-3 flex flex-col h-full overflow-hidden">
+            <div class="mb-2 flex-shrink-0">
+                <h1 class="text-xl font-bold text-gray-900 mb-0.5">Tribunais</h1>
+                <p class="text-xs text-gray-600">Consulta de tribunais e fóruns</p>
+            </div>
+
+            <!-- Busca -->
+            <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+                <input type="text" id="searchTribunal" placeholder="Buscar tribunal ou fórum..." class="w-full border border-gray-300 rounded-lg px-4 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-pink-600">
+            </div>
+
+            <!-- Lista de Tribunais -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div id="tribunalsList">
+                    <!-- Tribunais serão carregados aqui -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Incluir bancos de dados -->
+    <script src="users-database.js"></script>
+    <script src="processes-database.js"></script>
+    <script src="process-journeys.js"></script>
+    <script src="tribunals-database.js"></script>
+    <script src="advanced-process-system.js"></script>
+
+    <script>
+        // Verificar se o usuário está logado
+        const user = JSON.parse(sessionStorage.getItem('user'));
+        if (!user || user.type !== 'gerente') {
+            window.location.href = './login.html';
+        }
+
+        // Atualizar welcome message
+        if (user) {
+            document.getElementById('user-welcome').textContent = `Bem-vinda, ${user.name}`;
+        }
+
+        // Função para trocar seções
+        function showSection(sectionName) {
+            console.log('🔍 Mostrando seção:', sectionName);
+            
+            // Esconder todas as seções
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Remover classe active de todos os links
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Mostrar seção selecionada
+            const targetSection = document.getElementById(`section-${sectionName}`);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                console.log('✅ Seção exibida:', sectionName);
+                
+                // Carregar dados quando a seção for exibida
+                switch(sectionName) {
+                    case 'processes':
+                        loadProcesses();
+                        break;
+                    case 'deadlines':
+                        loadDeadlines();
+                        break;
+                    case 'calendar':
+                        loadCalendar();
+                        break;
+                    case 'clients':
+                        loadClients();
+                        break;
+                    case 'expertise':
+                        loadExpertise();
+                        break;
+                    case 'tribunals':
+                        loadTribunals();
+                        break;
+                }
+            } else {
+                console.error('❌ Seção não encontrada:', `section-${sectionName}`);
+            }
+            
+            // Adicionar classe active ao link selecionado
+            const activeLink = document.querySelector(`[data-section="${sectionName}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+            
+            return false; // Prevenir comportamento padrão
+        }
+
+        // Carregar processos
+        function loadProcesses() {
+            const processesList = document.getElementById('processesList');
+            if (!processesList) return;
+
+            const allProcesses = processesDatabase.getAllProcesses();
+            const filteredProcesses = allProcesses.filter(process => {
+                const user = JSON.parse(sessionStorage.getItem('user'));
+                return process.assignedLawyer === user.id || user.type === 'admin';
+            });
+
+            if (filteredProcesses.length === 0) {
+                processesList.innerHTML = '<p class="text-gray-500 text-center py-8">Nenhum processo encontrado.</p>';
+                return;
+            }
+
+            processesList.innerHTML = '';
+            filteredProcesses.forEach(process => {
+                const processCard = document.createElement('div');
+                processCard.className = 'border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow';
+                
+                const statusBadge = process.status === 'concluido' 
+                    ? '<span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">Concluído</span>'
+                    : '<span class="px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full">Em Andamento</span>';
+                
+                const priorityBadge = process.priority === 'alta' 
+                    ? '<span class="px-2 py-1 text-xs font-medium bg-red-100 text-red-800 rounded-full">Alta</span>'
+                    : process.priority === 'media'
+                    ? '<span class="px-2 py-1 text-xs font-medium bg-orange-100 text-orange-800 rounded-full">Média</span>'
+                    : '<span class="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full">Baixa</span>';
+
+                processCard.innerHTML = `
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900">${process.title}</h3>
+                            <p class="text-sm text-gray-600 mt-1">${process.caseNumber}</p>
+                        </div>
+                        <div class="flex gap-2">
+                            ${statusBadge}
+                            ${priorityBadge}
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-sm text-gray-600 mb-3">
+                        <div>
+                            <span class="font-medium">Cliente:</span> ${getClientName(process.clientId)}
+                        </div>
+                        <div>
+                            <span class="font-medium">Tribunal:</span> ${process.court}
+                        </div>
+                        <div>
+                            <span class="font-medium">Valor:</span> ${process.value || 'N/A'}
+                        </div>
+                        <div>
+                            <span class="font-medium">Fase:</span> ${process.currentPhase || 'N/A'}
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="px-3 py-1 text-sm bg-gray-100 text-gray-700 rounded hover:bg-gray-200">Ver Detalhes</button>
+                        <button class="px-3 py-1 text-sm bg-pink-600 text-white rounded hover:bg-pink-700">Editar</button>
+                    </div>
+                `;
+                processesList.appendChild(processCard);
+            });
+        }
+
+        // Carregar prazos
+        function loadDeadlines() {
+            const deadlinesList = document.getElementById('deadlinesList');
+            if (!deadlinesList) return;
+
+            const allProcesses = processesDatabase.getAllProcesses();
+            const user = JSON.parse(sessionStorage.getItem('user'));
+            const lawyerProcesses = allProcesses.filter(p => p.assignedLawyer === user.id || user.type === 'admin');
+
+            let allDeadlines = [];
+            lawyerProcesses.forEach(process => {
+                if (process.events) {
+                    process.events.forEach(event => {
+                        if (event.type === 'prazo') {
+                            allDeadlines.push({
+                                ...event,
+                                processTitle: process.title,
+                                processId: process.id,
+                                caseNumber: process.caseNumber
+                            });
+                        }
+                    });
+                }
+            });
+
+            // Ordenar por data
+            allDeadlines.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            const today = new Date();
+            const weekFromNow = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
+
+            const critical = allDeadlines.filter(d => new Date(d.date) <= today).length;
+            const week = allDeadlines.filter(d => {
+                const deadlineDate = new Date(d.date);
+                return deadlineDate > today && deadlineDate <= weekFromNow;
+            }).length;
+
+            document.getElementById('criticalDeadlines').textContent = critical;
+            document.getElementById('weekDeadlines').textContent = week;
+            document.getElementById('totalDeadlines').textContent = allDeadlines.length;
+
+            if (allDeadlines.length === 0) {
+                deadlinesList.innerHTML = '<p class="text-gray-500 text-center py-8">Nenhum prazo encontrado.</p>';
+                return;
+            }
+
+            deadlinesList.innerHTML = '';
+            allDeadlines.forEach(deadline => {
+                const deadlineDate = new Date(deadline.date);
+                const isCritical = deadlineDate <= today;
+                const isWeek = deadlineDate > today && deadlineDate <= weekFromNow;
+                
+                const bgColor = isCritical ? 'bg-red-50 border-red-500' : isWeek ? 'bg-yellow-50 border-yellow-500' : 'bg-blue-50 border-blue-500';
+                const textColor = isCritical ? 'text-red-800' : isWeek ? 'text-yellow-800' : 'text-blue-800';
+
+                const deadlineCard = document.createElement('div');
+                deadlineCard.className = `border-l-4 ${bgColor} rounded-lg p-4`;
+                deadlineCard.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-semibold text-gray-900">${deadline.description}</h4>
+                            <p class="text-sm text-gray-600 mt-1">${deadline.processTitle}</p>
+                            <p class="text-xs text-gray-500 mt-1">${deadline.caseNumber}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm font-medium ${textColor}">${deadlineDate.toLocaleDateString('pt-BR')}</p>
+                            ${deadline.time ? `<p class="text-xs text-gray-600">${deadline.time}</p>` : ''}
+                        </div>
+                    </div>
+                `;
+                deadlinesList.appendChild(deadlineCard);
+            });
+        }
+
+        // Variáveis globais do calendário
+        let currentCalendarMonth = new Date().getMonth();
+        let currentCalendarYear = new Date().getFullYear();
+        let calendarEvents = [];
+
+        // Carregar calendário completo
+        function loadCalendar() {
+            const user = checkSession();
+            if (!user) return;
+
+            const allProcesses = processesDatabase.getAllProcesses();
+            const userProcesses = allProcesses.filter(p => p.assignedLawyer === user.id || user.type === 'admin');
+            
+            // Coletar todos os eventos
+            calendarEvents = [];
+            userProcesses.forEach(process => {
+                if (process.events && process.events.length > 0) {
+                    process.events.forEach(event => {
+                        if (event.type === 'audiência' || event.type === 'audiencia') {
+                            calendarEvents.push({
+                                id: `${process.id}-${event.date}-${event.time}`,
+                                ...event,
+                                processTitle: process.title,
+                                processId: process.id,
+                                caseNumber: process.caseNumber,
+                                clientName: getClientName(process.clientId),
+                                responsibleLawyer: event.responsibleLawyer || process.assignedLawyer || null,
+                                responsibleLawyerName: event.responsibleLawyerName || (event.responsibleLawyer ? getLawyerName(event.responsibleLawyer) : null) || (process.assignedLawyer ? getLawyerName(process.assignedLawyer) : null)
+                            });
+                        }
+                    });
+                }
+            });
+            
+            renderCalendar();
+        }
+        
+        // Renderizar calendário mensal
+        function renderCalendar() {
+            const calendarContainer = document.getElementById('calendarContainer');
+            const upcomingEvents = document.getElementById('upcomingEvents');
+            
+            if (!calendarContainer) return;
+            
+            const monthNames = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 
+                                'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+            const dayNames = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+            
+            const firstDay = new Date(currentCalendarYear, currentCalendarMonth, 1);
+            const lastDay = new Date(currentCalendarYear, currentCalendarMonth + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startingDayOfWeek = firstDay.getDay();
+            
+            // Filtrar eventos do mês atual
+            const monthEvents = calendarEvents.filter(event => {
+                const eventDate = new Date(event.date);
+                return eventDate.getMonth() === currentCalendarMonth && 
+                       eventDate.getFullYear() === currentCalendarYear;
+            });
+            
+            // Agrupar eventos por dia
+            const eventsByDay = {};
+            monthEvents.forEach(event => {
+                const day = new Date(event.date).getDate();
+                if (!eventsByDay[day]) {
+                    eventsByDay[day] = [];
+                }
+                eventsByDay[day].push(event);
+            });
+            
+            let calendarHTML = `
+                <div class="mb-4 flex justify-between items-center">
+                    <button onclick="previousMonth()" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+                        ← Mês Anterior
+                    </button>
+                    <h3 class="text-xl font-bold text-gray-900">
+                        ${monthNames[currentCalendarMonth]} ${currentCalendarYear}
+                    </h3>
+                    <button onclick="nextMonth()" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+                        Próximo Mês →
+                    </button>
+                </div>
+                
+                <div class="mb-4">
+                    <button onclick="openNewAudienceModal()" class="w-full px-4 py-2 bg-gradient-to-r from-pink-600 to-rose-600 text-white rounded-lg hover:from-pink-700 hover:to-rose-700 transition-colors font-semibold">
+                        ➕ Nova Audiência
+                    </button>
+                </div>
+                
+                <!-- Cabeçalho dos dias da semana -->
+                <div class="grid grid-cols-7 gap-2 mb-2">
+                    ${dayNames.map(day => `
+                        <div class="text-center font-semibold text-gray-700 py-2">${day}</div>
+                    `).join('')}
+                </div>
+                
+                <!-- Dias do calendário -->
+                <div class="grid grid-cols-7 gap-2">
+            `;
+            
+            // Espaços vazios antes do primeiro dia
+            for (let i = 0; i < startingDayOfWeek; i++) {
+                calendarHTML += '<div class="aspect-square"></div>';
+            }
+            
+            // Dias do mês
+            for (let day = 1; day <= daysInMonth; day++) {
+                const isToday = day === new Date().getDate() && 
+                               currentCalendarMonth === new Date().getMonth() && 
+                               currentCalendarYear === new Date().getFullYear();
+                const dayEvents = eventsByDay[day] || [];
+                const hasEvents = dayEvents.length > 0;
+                
+                calendarHTML += `
+                    <div class="aspect-square border ${isToday ? 'border-pink-600 border-2' : 'border-gray-200'} rounded-lg p-2 cursor-pointer hover:bg-gray-50 transition-colors ${isToday ? 'bg-pink-50' : ''}" 
+                         onclick="openDayEvents(${day}, ${currentCalendarMonth}, ${currentCalendarYear})">
+                        <div class="font-semibold ${isToday ? 'text-pink-600' : 'text-gray-900'} mb-1">${day}</div>
+                        ${hasEvents ? `
+                            <div class="space-y-1">
+                                ${dayEvents.slice(0, 2).map(event => `
+                                    <div class="text-xs bg-gradient-to-r from-pink-600 to-rose-600 text-white px-1 py-0.5 rounded truncate">
+                                        ${event.time || ''} ${event.description.substring(0, 12)}${event.description.length > 12 ? '...' : ''}
+                                    </div>
+                                `).join('')}
+                                ${dayEvents.length > 2 ? `
+                                    <div class="text-xs text-pink-600 font-semibold text-center">
+                                        +${dayEvents.length - 2} mais
+                                    </div>
+                                ` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+            
+            calendarHTML += '</div>';
+            calendarContainer.innerHTML = calendarHTML;
+            
+            // Atualizar próximos eventos
+            if (upcomingEvents) {
+                const upcoming = getUpcomingAudiences().slice(0, 5);
+                if (upcoming.length === 0) {
+                    upcomingEvents.innerHTML = '<p class="text-gray-500 text-center py-4">Nenhum evento próximo.</p>';
+                } else {
+                    upcomingEvents.innerHTML = '';
+                    upcoming.forEach(event => {
+                        const eventDate = new Date(event.date);
+                        const eventCard = document.createElement('div');
+                        eventCard.className = 'border border-gray-200 rounded-lg p-3 mb-3';
+                        eventCard.innerHTML = `
+                            <div class="flex justify-between items-start">
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-gray-900 text-sm">${event.description}</h4>
+                                    <p class="text-xs text-gray-600 mt-1">${event.processTitle}</p>
+                                    ${event.responsibleLawyerName ? `<p class="text-xs text-gray-500 mt-1">👩‍⚖️ ${event.responsibleLawyerName}</p>` : ''}
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs font-medium text-gray-700">${eventDate.toLocaleDateString('pt-BR')}</p>
+                                    ${event.time ? `<p class="text-xs text-gray-500">${event.time}</p>` : ''}
+                                </div>
+                            </div>
+                        `;
+                        upcomingEvents.appendChild(eventCard);
+                    });
+                }
+            }
+        }
+        
+        // Navegar para mês anterior
+        function previousMonth() {
+            currentCalendarMonth--;
+            if (currentCalendarMonth < 0) {
+                currentCalendarMonth = 11;
+                currentCalendarYear--;
+            }
+            renderCalendar();
+        }
+        
+        // Navegar para próximo mês
+        function nextMonth() {
+            currentCalendarMonth++;
+            if (currentCalendarMonth > 11) {
+                currentCalendarMonth = 0;
+                currentCalendarYear++;
+            }
+            renderCalendar();
+        }
+        
+        // Obter próximas audiências
+        function getUpcomingAudiences() {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            return calendarEvents
+                .filter(event => {
+                    const eventDate = new Date(event.date);
+                    eventDate.setHours(0, 0, 0, 0);
+                    return eventDate >= today;
+                })
+                .sort((a, b) => new Date(a.date) - new Date(b.date))
+                .slice(0, 10);
+        }
+        
+        // Abrir modal de nova audiência
+        function openNewAudienceModal() {
+            const allProcesses = processesDatabase.getAllProcesses();
+            const user = checkSession();
+            const userProcesses = allProcesses.filter(p => p.assignedLawyer === user.id || user.type === 'admin');
+            
+            let modalHTML = `
+                <div id="newAudienceModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                    <div class="bg-white rounded-lg p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold text-gray-900">Nova Audiência</h3>
+                            <button onclick="closeNewAudienceModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                        </div>
+                        
+                        <form id="newAudienceForm" onsubmit="saveNewAudience(event)">
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Processo *</label>
+                                <select id="audienceProcessId" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-pink-600 focus:border-transparent">
+                                    <option value="">Selecione o processo</option>
+                                    ${userProcesses.map(p => `
+                                        <option value="${p.id}">${p.title} - ${p.caseNumber}</option>
+                                    `).join('')}
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Advogada Responsável *</label>
+                                <select id="audienceLawyer" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-pink-600 focus:border-transparent">
+                                    <option value="">Selecione a advogada</option>
+                                    ${(() => {
+                                        const allUsers = usersDatabase.getAllUsers();
+                                        const lawyers = Object.values(allUsers).filter(u => u.role === 'gerente');
+                                        return lawyers.map(l => `
+                                            <option value="${l.id}" ${l.id === user.id ? 'selected' : ''}>${l.name} ${l.lastName || ''}${l.oab ? ' - OAB: ' + l.oab : ''}</option>
+                                        `).join('');
+                                    })()}
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Tipo de Audiência *</label>
+                                <select id="audienceType" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-pink-600 focus:border-transparent">
+                                    <option value="">Selecione o tipo</option>
+                                    <option value="Conciliação">Conciliação</option>
+                                    <option value="Instrução">Instrução</option>
+                                    <option value="Julgamento">Julgamento</option>
+                                    <option value="Perícia">Perícia</option>
+                                    <option value="Sustentação Oral">Sustentação Oral</option>
+                                    <option value="Outra">Outra</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Descrição *</label>
+                                <input type="text" id="audienceDescription" required placeholder="Ex: Audiência de conciliação e instrução" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-pink-600 focus:border-transparent">
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Data *</label>
+                                    <input type="date" id="audienceDate" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-pink-600 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Hora *</label>
+                                    <input type="time" id="audienceTime" required class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-pink-600 focus:border-transparent">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Local *</label>
+                                <input type="text" id="audienceLocation" required placeholder="Ex: Vara do Trabalho de São Paulo - Sala 1" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-pink-600 focus:border-transparent">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Observações</label>
+                                <textarea id="audienceNotes" rows="3" placeholder="Informações adicionais sobre a audiência..." class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-pink-600 focus:border-transparent"></textarea>
+                            </div>
+                            
+                            <div class="flex justify-end gap-3">
+                                <button type="button" onclick="closeNewAudienceModal()" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors font-semibold">
+                                    Cancelar
+                                </button>
+                                <button type="submit" class="px-6 py-2 bg-gradient-to-r from-pink-600 to-rose-600 text-white rounded-lg hover:from-pink-700 hover:to-rose-700 transition-colors font-semibold">
+                                    Salvar Audiência
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+        
+        // Fechar modal de nova audiência
+        function closeNewAudienceModal() {
+            const modal = document.getElementById('newAudienceModal');
+            if (modal) modal.remove();
+        }
+        
+        // Salvar nova audiência
+        function saveNewAudience(event) {
+            event.preventDefault();
+            
+            const processId = document.getElementById('audienceProcessId').value;
+            const lawyerId = document.getElementById('audienceLawyer').value;
+            const description = document.getElementById('audienceDescription').value;
+            const type = document.getElementById('audienceType').value;
+            const date = document.getElementById('audienceDate').value;
+            const time = document.getElementById('audienceTime').value;
+            const location = document.getElementById('audienceLocation').value;
+            const notes = document.getElementById('audienceNotes').value;
+            
+            // Buscar processo
+            const process = processesDatabase.getProcessById(processId);
+            if (!process) {
+                alert('Processo não encontrado!');
+                return;
+            }
+            
+            // Buscar advogada responsável
+            const allUsers = usersDatabase.getAllUsers();
+            const lawyer = Object.values(allUsers).find(u => u.id === lawyerId);
+            const lawyerName = lawyer ? `${lawyer.name} ${lawyer.lastName || ''}` : 'Não informado';
+            
+            // Adicionar evento ao processo
+            if (!process.events) {
+                process.events = [];
+            }
+            
+            const newEvent = {
+                date: date,
+                time: time,
+                type: 'audiência',
+                description: `${type}: ${description}`,
+                location: location,
+                notes: notes || '',
+                responsibleLawyer: lawyerId,
+                responsibleLawyerName: lawyerName
+            };
+            
+            process.events.push(newEvent);
+            
+            // Recarregar calendário
+            closeNewAudienceModal();
+            loadCalendar();
+            
+            alert('Audiência cadastrada com sucesso!');
+        }
+        
+        // Abrir eventos do dia
+        function openDayEvents(day, month, year) {
+            const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            const dayEvents = calendarEvents.filter(e => e.date === dateStr);
+            
+            if (dayEvents.length === 0) {
+                if (confirm(`Não há audiências agendadas para ${day}/${month + 1}/${year}. Deseja criar uma nova audiência?`)) {
+                    openNewAudienceModal();
+                }
+                return;
+            }
+            
+            // Mostrar eventos do dia em um modal
+            let eventsHTML = `
+                <div id="dayEventsModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                    <div class="bg-white rounded-lg p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-bold text-gray-900">Audiências do dia ${day}/${month + 1}/${year}</h3>
+                            <button onclick="closeDayEventsModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                        </div>
+                        <div class="space-y-4">
+            `;
+            
+            dayEvents.forEach(event => {
+                eventsHTML += `
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex justify-between items-start">
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-gray-900 mb-2">${event.description}</h4>
+                                <p class="text-sm text-gray-600 mb-1"><strong>Processo:</strong> ${event.processTitle}</p>
+                                <p class="text-sm text-gray-600 mb-1"><strong>Cliente:</strong> ${event.clientName}</p>
+                                <p class="text-sm text-gray-600 mb-1"><strong>Número:</strong> ${event.caseNumber}</p>
+                                ${event.responsibleLawyerName ? `<p class="text-sm text-gray-600 mb-1"><strong>Responsável:</strong> ${event.responsibleLawyerName}</p>` : ''}
+                                ${event.time ? `<p class="text-sm text-gray-600 mb-1"><strong>Hora:</strong> ${event.time}</p>` : ''}
+                                ${event.location ? `<p class="text-sm text-gray-600 mb-1"><strong>Local:</strong> ${event.location}</p>` : ''}
+                                ${event.notes ? `<p class="text-sm text-gray-600 mt-2"><strong>Observações:</strong> ${event.notes}</p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            eventsHTML += `
+                        </div>
+                        <div class="mt-6 text-center">
+                            <button onclick="openNewAudienceModal(); closeDayEventsModal();" class="px-6 py-2 bg-gradient-to-r from-pink-600 to-rose-600 text-white rounded-lg hover:from-pink-700 hover:to-rose-700 transition-colors font-semibold">
+                                ➕ Nova Audiência neste dia
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', eventsHTML);
+        }
+        
+        // Fechar modal de eventos do dia
+        function closeDayEventsModal() {
+            const modal = document.getElementById('dayEventsModal');
+            if (modal) modal.remove();
+        }
+        
+        // Verificar sessão
+        function checkSession() {
+            const user = sessionStorage.getItem('user');
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            return JSON.parse(user);
+        }
+
+        // Carregar clientes
+        function loadClients() {
+            const clientsList = document.getElementById('clientsList');
+            if (!clientsList) return;
+
+            const allUsers = usersDatabase.getAllUsers();
+            const clients = Object.values(allUsers).filter(u => u.role === 'cliente');
+
+            if (clients.length === 0) {
+                clientsList.innerHTML = '<p class="text-gray-500 text-center py-8 col-span-full">Nenhum cliente encontrado.</p>';
+                return;
+            }
+
+            clientsList.innerHTML = '';
+            clients.forEach(client => {
+                const clientCard = document.createElement('div');
+                clientCard.className = 'bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow';
+                
+                const initials = (client.name[0] + (client.lastName ? client.lastName[0] : '')).toUpperCase();
+                
+                clientCard.innerHTML = `
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-pink-600 to-rose-600 rounded-full flex items-center justify-center text-white font-bold">
+                            ${initials}
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="font-semibold text-gray-900">${client.name} ${client.lastName || ''}</h3>
+                            <p class="text-sm text-gray-600">${client.email}</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-sm text-gray-600">
+                        <div><span class="font-medium">CPF:</span> ${client.cpf}</div>
+                        <div><span class="font-medium">Telefone:</span> ${client.phone || 'N/A'}</div>
+                    </div>
+                    <div class="mt-4 flex gap-2">
+                        <button class="flex-1 px-3 py-2 text-sm bg-gray-100 text-gray-700 rounded hover:bg-gray-200">Ver Perfil</button>
+                        <button class="flex-1 px-3 py-2 text-sm bg-pink-600 text-white rounded hover:bg-pink-700">Contatar</button>
+                    </div>
+                `;
+                clientsList.appendChild(clientCard);
+            });
+        }
+
+        // Carregar perícias
+        function loadExpertise() {
+            const expertiseList = document.getElementById('expertiseList');
+            if (!expertiseList) return;
+
+            expertiseList.innerHTML = `
+                <div class="text-center py-12 text-gray-500">
+                    <svg class="w-16 h-16 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                    </svg>
+                    <p>Lista de perícias será carregada aqui...</p>
+                    <p class="text-sm mt-2">Funcionalidade em desenvolvimento</p>
+                </div>
+            `;
+        }
+
+        // Carregar tribunais
+        function loadTribunals() {
+            const tribunalsList = document.getElementById('tribunalsList');
+            if (!tribunalsList) return;
+
+            // Verificar se existe tribunalsDatabase
+            if (typeof tribunalsDatabase !== 'undefined' && tribunalsDatabase.getAllTribunals) {
+                const tribunals = tribunalsDatabase.getAllTribunals();
+                
+                if (tribunals.length === 0) {
+                    tribunalsList.innerHTML = '<p class="text-gray-500 text-center py-8 col-span-full">Nenhum tribunal encontrado.</p>';
+                    return;
+                }
+
+                tribunalsList.innerHTML = '';
+                tribunals.forEach(tribunal => {
+                    const tribunalCard = document.createElement('div');
+                    tribunalCard.className = 'bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow';
+                    tribunalCard.innerHTML = `
+                        <h3 class="font-semibold text-gray-900 mb-2">${tribunal.name}</h3>
+                        <p class="text-sm text-gray-600 mb-3">${tribunal.address || tribunal.location || ''}</p>
+                        <div class="flex gap-2">
+                            <button class="flex-1 px-3 py-2 text-sm bg-gray-100 text-gray-700 rounded hover:bg-gray-200">Ver Detalhes</button>
+                            <button class="flex-1 px-3 py-2 text-sm bg-pink-600 text-white rounded hover:bg-pink-700">Acessar</button>
+                        </div>
+                    `;
+                    tribunalsList.appendChild(tribunalCard);
+                });
+            } else {
+                // Lista estática de tribunais comuns
+                const commonTribunals = [
+                    { name: 'TRT-2ª Região', location: 'São Paulo - SP' },
+                    { name: 'TJSP', location: 'São Paulo - SP' },
+                    { name: 'TJMG', location: 'Belo Horizonte - MG' },
+                    { name: 'TJRJ', location: 'Rio de Janeiro - RJ' },
+                    { name: 'STJ', location: 'Brasília - DF' },
+                    { name: 'STF', location: 'Brasília - DF' }
+                ];
+
+                tribunalsList.innerHTML = '';
+                commonTribunals.forEach(tribunal => {
+                    const tribunalCard = document.createElement('div');
+                    tribunalCard.className = 'bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow';
+                    tribunalCard.innerHTML = `
+                        <h3 class="font-semibold text-gray-900 mb-2">${tribunal.name}</h3>
+                        <p class="text-sm text-gray-600 mb-3">${tribunal.location}</p>
+                        <div class="flex gap-2">
+                            <button class="flex-1 px-3 py-2 text-sm bg-gray-100 text-gray-700 rounded hover:bg-gray-200">Ver Detalhes</button>
+                            <button class="flex-1 px-3 py-2 text-sm bg-pink-600 text-white rounded hover:bg-pink-700">Acessar</button>
+                        </div>
+                    `;
+                    tribunalsList.appendChild(tribunalCard);
+                });
+            }
+        }
+
+        // Helper para obter nome do cliente
+        function getClientName(clientId) {
+            const client = usersDatabase.getUserById(clientId);
+            return client ? `${client.name} ${client.lastName || ''}` : 'Cliente não encontrado';
+        }
+        
+        // Helper para obter nome da advogada
+        function getLawyerName(lawyerId) {
+            const allUsers = usersDatabase.getAllUsers();
+            const lawyer = Object.values(allUsers).find(u => u.id === lawyerId);
+            return lawyer ? `${lawyer.name} ${lawyer.lastName || ''}` : null;
+        }
+
+        // Adicionar event listeners aos links do menu
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ DOM carregado, adicionando event listeners');
+            
+            // Mostrar seção dashboard por padrão
+            const dashboardSection = document.getElementById('section-dashboard');
+            if (dashboardSection) {
+                dashboardSection.classList.remove('hidden');
+            }
+            
+            // Adicionar listeners aos links
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                // Excluir o link de "Sair" que já tem href
+                if (link.getAttribute('href') === 'login.html') {
+                    return;
+                }
+                
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const sectionName = this.getAttribute('data-section');
+                    if (sectionName) {
+                        console.log('📌 Link clicado:', sectionName);
+                        showSection(sectionName);
+                    }
+                    return false;
+                });
+            });
+            
+            console.log('✅ Event listeners adicionados');
+        });
+
+        // Adicionar estilos para o menu lateral
+        const style = document.createElement('style');
+        style.textContent = `
+            .sidebar-link {
+                cursor: pointer;
+                user-select: none;
+                -webkit-user-select: none;
+                pointer-events: auto !important;
+            }
+            .sidebar-link.active {
+                background-color: #374151;
+                color: #D4AF37;
+                font-weight: 600;
+            }
+            .sidebar-link:hover {
+                background-color: #1f2937;
+            }
+            .section-content {
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+                overflow: hidden;
+            }
+            .section-content.hidden {
+                display: none !important;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

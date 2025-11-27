@@ -1,0 +1,38 @@
+/* Paleta: preto, dourado, branco */
+:root {
+  --brand-gold: #C8A34D;
+  --brand-gold-2: #A9862E;
+  --brand-gold-light: #E9D8A6;
+  --brand-black: #0f0f0f;
+  --brand-black-2: #1a1a1a;
+}
+
+/* Header escuro com detalhe dourado */
+nav {
+  background-color: rgba(15, 15, 15, 0.96) !important;
+  border-bottom: 1px solid rgba(200, 163, 77, 0.25) !important;
+}
+nav a { color: #e8e8e8 !important; }
+nav a:hover { color: var(--brand-gold) !important; }
+nav .text-pink-600 { color: var(--brand-gold) !important; }
+
+/* Gradientes e cores herdadas de classes Tailwind usadas no HTML estático */
+.gradient-pink { background: linear-gradient(135deg, var(--brand-gold), var(--brand-gold-light)) !important; }
+.gradient-blue { background: linear-gradient(135deg, var(--brand-black), var(--brand-black-2)) !important; }
+.text-pink-600 { color: var(--brand-gold) !important; }
+.hover\:text-pink-600:hover { color: var(--brand-gold) !important; }
+.text-pink-300 { color: #E7D08F !important; }
+.text-pink-200 { color: #F1E3A8 !important; }
+.border-pink-100 { border-color: rgba(200,163,77,0.25) !important; }
+.bg-pink-50 { background-color: #f7f3e2 !important; }
+.from-pink-50 { --tw-gradient-from: #111111 !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgb(17 17 17 / 0)) !important; }
+.to-rose-50 { --tw-gradient-to: #0b0b0b !important; }
+.text-blue-600 { color: var(--brand-gold) !important; }
+.text-blue-200 { color: var(--brand-gold-light) !important; }
+
+/* Botões claros com borda dourada */
+.border-2.border-pink-600 { border-color: var(--brand-gold) !important; color: var(--brand-gold) !important; }
+.hover\:bg-pink-50:hover { background-color: #1a1a1a !important; }
+
+/* Footer: mantenha escuro, destaque dourado */
+footer a:hover { color: #E7D08F !important; }
